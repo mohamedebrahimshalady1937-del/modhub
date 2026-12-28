@@ -1,0 +1,162 @@
+[
+  {
+    "id": "kernelsu",
+    "name": "KernelSU",
+    "owner": "tiann",
+    "category": "root",
+    "image": "assets/kernelsu.jpg",
+    "repoUrl": "https://github.com/tiann/KernelSU",
+    "releasesUrl": "https://github.com/tiann/KernelSU/releases",
+    "tags": ["GKI 2.0", "Kernel 5.10+", "Open Source"],
+    "compatibility": {
+      "ar": "أجهزة Android GKI 2.0 (كيرنل 5.10 فأحدث)، أو بناء يدوي للكيرنلات الأقدم (4.14+).",
+      "en": "Android GKI 2.0 devices (kernel 5.10+), or manual kernel builds for older kernels (4.14+)."
+    },
+    "desc": {
+      "ar": "مشروع مفتوح المصدر لإدارة صلاحيات النظام على مستوى نواة أندرويد (Kernel). يتيح التحكم الدقيق في صلاحيات التطبيقات عبر App Profiles ويدعم وضعي GKI وLKM.",
+      "en": "Open-source kernel-based superuser management solution for Android. Provides granular permission control via App Profiles and supports both GKI and LKM modes."
+    },
+    "highlights": {
+      "ar": [
+        "تنفيذ فحص صلاحيات su مباشرة داخل نواة Linux.",
+        "دعم وضعي التثبيت GKI وLKM عبر تطبيق Manager الرسمي.",
+        "دعم الموديولات وملفات صلاحيات مخصصة لكل تطبيق (App Profiles)."
+      ],
+      "en": [
+        "Performs su permission checks directly inside the Linux kernel.",
+        "Supports both GKI and LKM modes via the official Manager app.",
+        "Supports modular mounting and per-app permission profiles."
+      ]
+    },
+    "related": [
+      {
+        "label": "KernelSU-Next (Community Fork)",
+        "url": "https://github.com/KernelSU-Next/KernelSU-Next"
+      },
+      {
+        "label": "awesome-kernelsu (Ecosystem Overview)",
+        "url": "https://github.com/fynks/awesome-kernelsu"
+      }
+    ]
+  },
+  {
+    "id": "dirtyfrag",
+    "name": "DirtyFrag",
+    "owner": "mitschud",
+    "category": "security",
+    "image": "assets/dirtyfrag.jpg",
+    "repoUrl": "https://github.com/mitschud/DirtyFrag",
+    "releasesUrl": "https://github.com/mitschud/DirtyFrag/releases",
+    "tags": ["CVE-2026-43284", "Security Research", "Linux Kernel"],
+    "compatibility": {
+      "ar": "مشروع بحثي/أمني يخص نواة Linux/Android المتأثرة بثغرة CVE-2026-43284. للاطلاع البحثي والدفاعي فقط على الأنظمة التي تملكها.",
+      "en": "Security research project documenting CVE-2026-43284 behavior on unpatched kernels. Intended for educational review and defensive awareness on owned devices."
+    },
+    "desc": {
+      "ar": "مشروع بحثي مفتوح المصدر يوثق سلوك ثغرة الذاكرة المؤقتة (page-cache) المعروفة بـ CVE-2026-43284 في نواة Linux/Android، ويوضح كيف تُزال التغييرات تلقائياً بعد إعادة التشغيل.",
+      "en": "Open-source security research project examining the CVE-2026-43284 page-cache vulnerability class in Linux/Android kernels, focusing on ephemeral behavior that resets on reboot."
+    },
+    "highlights": {
+      "ar": [
+        "يوثّق طبيعة الثغرة CVE-2026-43284 وأهمية تحديثات الأمان الدورية للكيرنل.",
+        "يوضح طبيعة التغييرات المؤقتة التي لا تبقى بعد إعادة التشغيل (Ephemeral).",
+        "مرتبط بالأبحاث المرجعية الأصلية للباحثين الأمنيين حول Dirty Frag."
+      ],
+      "en": [
+        "Documents CVE-2026-43284 behavior and highlights the importance of kernel security patching.",
+        "Examines ephemeral runtime state that clears cleanly upon reboot.",
+        "References the original public security research behind Dirty Frag."
+      ]
+    },
+    "related": [
+      {
+        "label": "V4bel/dirtyfrag (Security Write-up & Research)",
+        "url": "https://github.com/V4bel/dirtyfrag"
+      },
+      {
+        "label": "haydenjames/dirty-frag-check (Read-only Checker)",
+        "url": "https://github.com/haydenjames/dirty-frag-check"
+      }
+    ]
+  },
+  {
+    "id": "hyperunlocked",
+    "name": "HyperUnlocked",
+    "owner": "ukriu",
+    "category": "modules",
+    "image": "assets/hyperunlocked.jpg",
+    "repoUrl": "https://github.com/ukriu/HyperUnlocked",
+    "releasesUrl": "https://github.com/KernelSU-Modules-Repo/HyperUnlocked/releases",
+    "tags": ["HyperOS", "Xiaomi", "System Module"],
+    "compatibility": {
+      "ar": "أجهزة Xiaomi وRedmi وPOCO العاملة بنظام HyperOS (متوافق مع Magisk وKernelSU وAPatch).",
+      "en": "Xiaomi, Redmi, and POCO devices running HyperOS (compatible with Magisk, KernelSU, and APatch)."
+    },
+    "desc": {
+      "ar": "موديول تخصيص مفتوح المصدر لأنظمة HyperOS يهدف إلى تفعيل مزايا الواجهة والنظام الإضافية على أجهزة شاومي الاقتصادية والمتوسطة بطريقة قابلة للإزالة عبر مدير الموديولات.",
+      "en": "Open-source HyperOS customization module that enables additional interface and system features on Xiaomi devices through supported module managers."
+    },
+    "highlights": {
+      "ar": [
+        "متوافق مع Magisk وKernelSU وAPatch.",
+        "موجه خصيصاً لهواتف Xiaomi بنظام HyperOS (لا يُنصح بتثبيته على أنظمة أخرى).",
+        "متوفر أيضاً عبر مستودع KernelSU-Modules-Repo (إصدار v2.2.2)."
+      ],
+      "en": [
+        "Supports Magisk, KernelSU, and APatch module environments.",
+        "Designed specifically for Xiaomi HyperOS firmware.",
+        "Mirrored on KernelSU-Modules-Repo (noted release v2.2.2)."
+      ]
+    },
+    "related": [
+      {
+        "label": "KernelSU-Modules-Repo Mirror",
+        "url": "https://github.com/KernelSU-Modules-Repo/HyperUnlocked"
+      },
+      {
+        "label": "Official README & Notes",
+        "url": "https://github.com/ukriu/HyperUnlocked/blob/main/README.md"
+      }
+    ]
+  },
+  {
+    "id": "photoncamera",
+    "name": "PhotonCamera",
+    "owner": "bjzhou",
+    "category": "camera",
+    "image": "assets/photoncamera.jpg",
+    "repoUrl": "https://github.com/bjzhou/PhotonCamera",
+    "releasesUrl": "https://github.com/bjzhou/PhotonCamera/releases",
+    "tags": ["Open Source", "Photography", "RAW"],
+    "compatibility": {
+      "ar": "هواتف أندرويد التي تدعم واجهة Camera2 API والتصوير بصيغة RAW (النتائج تختلف حسب مستشعر الكاميرا).",
+      "en": "Android devices supporting Camera2 API and RAW capture (results vary by camera sensor)."
+    },
+    "desc": {
+      "ar": "تطبيق كاميرا مفتوح المصدر لأندرويد يركز على التصوير الفوتوغرافي الثابت ومعالجة الصور الحاسوبية بصيغة RAW لتحسين التفاصيل وتقليل الضوضاء.",
+      "en": "Open-source Android camera application focused on static photography and computational RAW image processing for improved detail and reduced noise."
+    },
+    "highlights": {
+      "ar": [
+        "نسخة bjzhou مطورة ونشطة باستمرار بتحديثات حديثة حتى ديسمبر 2026.",
+        "يركز على التصوير الثابت ومعالجة صور RAW عالية الدقة.",
+        "يمتد من إرث مشروع PhotonCamera الأصلي من eszdman."
+      ],
+      "en": [
+        "Actively maintained bjzhou fork with recent releases through December 2026.",
+        "Focused on static photography and computational RAW image processing.",
+        "Continues the work of the original eszdman/PhotonCamera repository."
+      ]
+    },
+    "related": [
+      {
+        "label": "eszdman/PhotonCamera (Original Repo)",
+        "url": "https://github.com/eszdman/PhotonCamera"
+      },
+      {
+        "label": "English Documentation (README_EN.md)",
+        "url": "https://github.com/bjzhou/PhotonCamera/blob/main/README_EN.md"
+      }
+    ]
+  }
+]

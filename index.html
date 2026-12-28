@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModHub | دليل مشاريع وأدوات أندرويد مفتوحة المصدر</title>
+  <meta name="description" content="دليل تقني ثنائي اللغة (عربي / إنجليزي) لمشاريع أندرويد مفتوحة المصدر على GitHub، مع شروحات تعليمية وملاحظات التوافق والأمان وروابط رسمية مباشرة." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="ModHub | Open-Source Android Directory" />
+  <meta property="og:description" content="Curated bilingual guide to open-source Android projects, technical overviews, compatibility notes, and direct GitHub links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/kernelsu.jpg" />
+  <meta name="theme-color" content="#0c1016" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0c1016;
+      --bg-elev: #121822;
+      --card: #151c26;
+      --border: #25303f;
+      --border-soft: #1f2937;
+      --fg: #e8eef5;
+      --fg-muted: #96a5b8;
+      --fg-subtle: #6b7a90;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-fg: #041f1c;
+      --secondary: #1d2735;
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.11);
+      --danger: #f87171;
+      --shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.5);
+      --nav-bg: rgba(12, 16, 22, 0.88);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1120px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fa;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --border: #dce2ea;
+      --border-soft: #e6ebf1;
+      --fg: #0f172a;
+      --fg-muted: #516072;
+      --fg-subtle: #78869a;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-fg: #ffffff;
+      --secondary: #edf2f6;
+      --warning: #b45309;
+      --warning-bg: rgba(217, 119, 6, 0.09);
+      --danger: #dc2626;
+      --shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.16);
+      --nav-bg: rgba(245, 247, 250, 0.9);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Cairo", "Inter", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[lang="en"] body {
+      font-family: "Inter", "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--fg-muted);
+      line-height: 1.2;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--fg);
+      background: var(--secondary);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(20, 184, 166, 0.12);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(ellipse 80% 60% at 50% -15%, rgba(20, 184, 166, 0.14), transparent 72%);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0 42px;
+    }
+
+    .hero-content { max-width: 720px; }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 14px 0 0;
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: var(--fg-muted);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-stats {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px 44px;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    /* Views */
+    main { flex: 1; }
+    .view-section { display: none; padding: 36px 0 56px; }
+    .view-section.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Filters bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill:hover {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .search-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 290px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 11px;
+      transform: translateY(-50%);
+      color: var(--fg-subtle);
+      pointer-events: none;
+    }
+
+    .input, .select {
+      font-family: inherit;
+      font-size: 12.5px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      width: 100%;
+      padding-inline-start: 34px;
+    }
+
+    /* Cards Grid */
+    .apps-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #10151c;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-media img { transform: scale(1.035); }
+
+    .media-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 12, 18, 0.78) 0%, rgba(8, 12, 18, 0.16) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #f8fafc;
+      background: rgba(12, 16, 22, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .save-btn {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #f1f5f9;
+      background: rgba(12, 16, 22, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .save-btn.saved { color: #2dd4bf; border-color: rgba(45, 212, 191, 0.65); }
+
+    .media-caption {
+      position: absolute;
+      bottom: 12px;
+      inset-inline: 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .media-caption h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .media-caption .owner {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .card-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--fg);
+      line-height: 1.7;
+    }
+
+    .card-highlights {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    .card-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-highlights svg {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: var(--primary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+    }
+
+    .card-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-footer .btn-primary { flex: 1; }
+
+    /* Empty state */
+    .empty-state {
+      margin-top: 24px;
+      padding: 52px 20px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    /* Notice Box */
+    .notice-box {
+      margin-top: 32px;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .notice-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--border);
+    }
+
+    .notice-box h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .notice-box p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--fg-muted);
+      line-height: 1.75;
+    }
+
+    /* Guides & Content Pages */
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--fg-muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .guide-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      line-height: 1.8;
+    }
+
+    .prose-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      max-width: 820px;
+    }
+
+    .prose-panel h3 {
+      margin: 22px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .prose-panel h3:first-child { margin-top: 0; }
+
+    .prose-panel p, .prose-panel li {
+      font-size: 14px;
+      color: var(--fg-muted);
+      line-height: 1.85;
+    }
+
+    .prose-panel ul {
+      padding-inline-start: 20px;
+      margin: 8px 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      line-height: 1.75;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 26px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+      cursor: pointer;
+    }
+
+    .footer-links button:hover { color: var(--fg); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.6);
+      animation: modalUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-section-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .compat-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .related-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+
+    .related-link:hover { border-color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .toast.show { display: block; animation: fadeIn 0.18s ease; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .apps-grid, .guides-grid, .info-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .header-inner { gap: 8px; }
+      .nav-link { padding: 6px 9px; font-size: 12px; }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 36px 0 30px; }
+      .search-controls { width: 100%; justify-content: stretch; }
+      .search-wrap { max-width: none; }
+      .header-inner { flex-wrap: wrap; height: auto; padding: 10px 0; }
+      .main-nav { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--border-soft); }
+      .prose-panel { padding: 20px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal-panel { border-radius: 18px 18px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#apps" class="brand" data-nav="apps">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 6v6c0 5.5 3.4 9.7 8 10.9 4.6-1.2 8-5.4 8-10.9V6l-8-4Z" />
+            <path d="m9.5 12 2 2 4-4" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title" data-i18n="brandName">مود هاب</span>
+          <span class="brand-sub" data-i18n="brandTag">دليل مشاريع أندرويد مفتوحة المصدر</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="apps" data-i18n="navApps">المشاريع</button>
+        <button type="button" class="nav-link" data-nav="guides" data-i18n="navGuides">الأدلة التقنية</button>
+        <button type="button" class="nav-link" data-nav="about" data-i18n="navAbout">من نحن</button>
+        <button type="button" class="nav-link" data-nav="privacy" data-i18n="navPrivacy">الخصوصية</button>
+        <button type="button" class="nav-link" data-nav="contact" data-i18n="navContact">تواصل ودعم</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" type="button" class="btn btn-secondary btn-sm" aria-label="Switch language">EN</button>
+        <button id="themeToggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle light/dark theme">
+          <svg id="sunIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (shown on Apps view) -->
+    <section id="heroSection" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 data-i18n="heroTitle">دليل تقني لمشاريع أندرويد مفتوحة المصدر على GitHub</h1>
+          <p data-i18n="heroSubtitle">مرجع عربي وإنجليزي يجمع مشاريع إدارة النظام، موديولات التخصيص، تطبيقات التصوير الحاسوبي، والأبحاث الأمنية مع شروحات موضوعية وروابط رسمية مباشرة.</p>
+          <div class="hero-cta">
+            <a href="#directory" class="btn btn-primary" data-i18n="exploreCta">تصفح المشاريع</a>
+            <button type="button" class="btn btn-secondary" data-nav="guides" data-i18n="readGuidesCta">اقرأ الأدلة التقنية</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num" id="statCount">4</div>
+            <div class="stat-label" data-i18n="statProjects">مشاريع موثقة</div>
+          </div>
+          <div>
+            <div class="stat-num">4</div>
+            <div class="stat-label" data-i18n="statGuides">أدلة تقنية</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label" data-i18n="statUpstream">روابط رسمية مباشرة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Apps Directory -->
+    <section id="view-apps" class="view-section active">
+      <div id="directory" class="container">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Categories">
+            <button type="button" class="tab-pill active" data-category="all" data-i18n="catAll">الكل</button>
+            <button type="button" class="tab-pill" data-category="root" data-i18n="catRoot">إدارة الكيرنل والروت</button>
+            <button type="button" class="tab-pill" data-category="security" data-i18n="catSecurity">أبحاث أمنية</button>
+            <button type="button" class="tab-pill" data-category="modules" data-i18n="catModules">موديولات</button>
+            <button type="button" class="tab-pill" data-category="camera" data-i18n="catCamera">كاميرا</button>
+            <button type="button" class="tab-pill" data-category="saved">
+              <span data-i18n="catSaved">المحفوظة</span>
+              <span id="savedBadge" class="mono">0</span>
+            </button>
+          </div>
+
+          <div class="search-controls">
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="searchInput" type="search" class="input search-input" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالاسم أو الوصف..." />
+            </div>
+            <select id="sortSelect" class="select" aria-label="Sort projects">
+              <option value="default" data-i18n="sortDefault">الافتراضي</option>
+              <option value="name" data-i18n="sortName">الاسم (A-Z)</option>
+              <option value="category" data-i18n="sortCategory">التصنيف</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="appsGrid" class="apps-grid"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h3 style="margin:0 0 6px;font-size:16px;" data-i18n="emptyTitle">لا توجد مشاريع مطابقة</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--fg-muted);" data-i18n="emptySubtitle">جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.</p>
+          <button id="resetFiltersBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="resetFilters">إعادة تعيين الفلاتر</button>
+        </div>
+
+        <aside class="notice-box">
+          <div class="notice-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4M12 17h.01" />
+            </svg>
+          </div>
+          <div>
+            <h2 data-i18n="disclaimerTitle">ملاحظة شفافية وتوافق قبل الاستخدام</h2>
+            <p data-i18n="disclaimerText">هذا الموقع دليل معلوماتي وتعليمي يرتبط مباشرة بالمستودعات الأصلية على GitHub ولا يستضيف ملفات تنفيذية. أدوات الكيرنل والموديولات والأبحاث الأمنية مخصصة للفهم التقني والاختبار على الأجهزة التي تملكها فقط — احرص دائماً على أخذ نسخة احتياطية وقراءة ملف README الرسمي لكل مشروع.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- View: Technical Guides -->
+    <section id="view-guides" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="guidesTitle">الأدلة والشروحات التقنية</h2>
+          <p data-i18n="guidesSubtitle">ملخصات تقنية مبسطة وموضوعية تشرح فكرة كل مجال وكيف تتأكد من التوافق والأمان قبل تجربة أي مشروع مفتوح المصدر.</p>
+        </div>
+        <div id="guidesGrid" class="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- View: About -->
+    <section id="view-about" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="aboutTitle">من نحن</h2>
+          <p data-i18n="aboutSubtitle">نبذة شفافة عن هدف الموقع وطريقة اختيار وتوثيق المشاريع.</p>
+        </div>
+        <div class="prose-panel" id="aboutContent"></div>
+      </div>
+    </section>
+
+    <!-- View: Privacy Policy -->
+    <section id="view-privacy" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="privacyTitle">سياسة الخصوصية وإخلاء المسؤولية</h2>
+          <p data-i18n="privacySubtitle">توضح هذه الصفحة كيف يتعامل الموقع مع بيانات المتصفح والروابط الخارجية.</p>
+        </div>
+        <div class="prose-panel" id="privacyContent"></div>
+      </div>
+    </section>
+
+    <!-- View: Contact & Support -->
+    <section id="view-contact" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="contactTitle">التواصل ودعم المشروع</h2>
+          <p data-i18n="contactSubtitle">اقترح مشروعاً مفتوح المصدر جديداً أو تواصل معنا لتحديث أي رابط أو ملاحظة توافق.</p>
+        </div>
+        <div class="info-grid" id="contactContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--fg);" data-i18n="brandName">مود هاب</strong>
+        <span> · </span>
+        <span data-i18n="footerNote">دليل تعليمي لمشاريع أندرويد مفتوحة المصدر على GitHub.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-nav="apps" data-i18n="navApps">المشاريع</button>
+        <button type="button" data-nav="guides" data-i18n="navGuides">الأدلة التقنية</button>
+        <button type="button" data-nav="about" data-i18n="navAbout">من نحن</button>
+        <button type="button" data-nav="privacy" data-i18n="navPrivacy">الخصوصية</button>
+        <button type="button" data-nav="contact" data-i18n="navContact">تواصل ودعم</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Safe localStorage wrapper (never crashes in restricted contexts)
+    const memoryStore = {};
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+        }
+      },
+      set(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch {}
+      },
+      getJson(key, fallback) {
+        try {
+          const raw = safeStorage.get(key, null);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+    };
+
+    // Embedded fallback matching apps.json (used automatically if opened via file:// without HTTP server)
+    const FALLBACK_APPS = [
+      {
+        id: "kernelsu",
+        name: "KernelSU",
+        owner: "tiann",
+        category: "root",
+        image: "assets/kernelsu.jpg",
+        repoUrl: "https://github.com/tiann/KernelSU",
+        releasesUrl: "https://github.com/tiann/KernelSU/releases",
+        tags: ["GKI 2.0", "Kernel 5.10+", "Open Source"],
+        compatibility: {
+          ar: "أجهزة Android GKI 2.0 (كيرنل 5.10 فأحدث)، أو بناء يدوي للكيرنلات الأقدم (4.14+).",
+          en: "Android GKI 2.0 devices (kernel 5.10+), or manual kernel builds for older kernels (4.14+)."
+        },
+        desc: {
+          ar: "مشروع مفتوح المصدر لإدارة صلاحيات النظام على مستوى نواة أندرويد (Kernel). يتيح التحكم الدقيق في صلاحيات التطبيقات عبر App Profiles ويدعم وضعي GKI وLKM.",
+          en: "Open-source kernel-based superuser management solution for Android. Provides granular permission control via App Profiles and supports both GKI and LKM modes."
+        },
+        highlights: {
+          ar: [
+            "تنفيذ فحص صلاحيات su مباشرة داخل نواة Linux.",
+            "دعم وضعي التثبيت GKI وLKM عبر تطبيق Manager الرسمي.",
+            "دعم الموديولات وملفات صلاحيات مخصصة لكل تطبيق (App Profiles)."
+          ],
+          en: [
+            "Performs su permission checks directly inside the Linux kernel.",
+            "Supports both GKI and LKM modes via the official Manager app.",
+            "Supports modular mounting and per-app permission profiles."
+          ]
+        },
+        related: [
+          { label: "KernelSU-Next (Community Fork)", url: "https://github.com/KernelSU-Next/KernelSU-Next" },
+          { label: "awesome-kernelsu (Ecosystem Overview)", url: "https://github.com/fynks/awesome-kernelsu" }
+        ]
+      },
+      {
+        id: "dirtyfrag",
+        name: "DirtyFrag",
+        owner: "mitschud",
+        category: "security",
+        image: "assets/dirtyfrag.jpg",
+        repoUrl: "https://github.com/mitschud/DirtyFrag",
+        releasesUrl: "https://github.com/mitschud/DirtyFrag/releases",
+        tags: ["CVE-2026-43284", "Security Research", "Linux Kernel"],
+        compatibility: {
+          ar: "مشروع بحثي/أمني يخص نواة Linux/Android المتأثرة بثغرة CVE-2026-43284. للاطلاع البحثي والدفاعي فقط على الأنظمة التي تملكها.",
+          en: "Security research project documenting CVE-2026-43284 behavior on unpatched kernels. Intended for educational review and defensive awareness on owned devices."
+        },
+        desc: {
+          ar: "مشروع بحثي مفتوح المصدر يوثق سلوك ثغرة الذاكرة المؤقتة (page-cache) المعروفة بـ CVE-2026-43284 في نواة Linux/Android، ويوضح كيف تُزال التغييرات تلقائياً بعد إعادة التشغيل.",
+          en: "Open-source security research project examining the CVE-2026-43284 page-cache vulnerability class in Linux/Android kernels, focusing on ephemeral behavior that resets on reboot."
+        },
+        highlights: {
+          ar: [
+            "يوثّق طبيعة الثغرة CVE-2026-43284 وأهمية تحديثات الأمان الدورية للكيرنل.",
+            "يوضح طبيعة التغييرات المؤقتة التي لا تبقى بعد إعادة التشغيل (Ephemeral).",
+            "مرتبط بالأبحاث المرجعية الأصلية للباحثين الأمنيين حول Dirty Frag."
+          ],
+          en: [
+            "Documents CVE-2026-43284 behavior and highlights the importance of kernel security patching.",
+            "Examines ephemeral runtime state that clears cleanly upon reboot.",
+            "References the original public security research behind Dirty Frag."
+          ]
+        },
+        related: [
+          { label: "V4bel/dirtyfrag (Security Write-up & Research)", url: "https://github.com/V4bel/dirtyfrag" },
+          { label: "haydenjames/dirty-frag-check (Read-only Checker)", url: "https://github.com/haydenjames/dirty-frag-check" }
+        ]
+      },
+      {
+        id: "hyperunlocked",
+        name: "HyperUnlocked",
+        owner: "ukriu",
+        category: "modules",
+        image: "assets/hyperunlocked.jpg",
+        repoUrl: "https://github.com/ukriu/HyperUnlocked",
+        releasesUrl: "https://github.com/KernelSU-Modules-Repo/HyperUnlocked/releases",
+        tags: ["HyperOS", "Xiaomi", "System Module"],
+        compatibility: {
+          ar: "أجهزة Xiaomi وRedmi وPOCO العاملة بنظام HyperOS (متوافق مع Magisk وKernelSU وAPatch).",
+          en: "Xiaomi, Redmi, and POCO devices running HyperOS (compatible with Magisk, KernelSU, and APatch)."
+        },
+        desc: {
+          ar: "موديول تخصيص مفتوح المصدر لأنظمة HyperOS يهدف إلى تفعيل مزايا الواجهة والنظام الإضافية على أجهزة شاومي الاقتصادية والمتوسطة بطريقة قابلة للإزالة عبر مدير الموديولات.",
+          en: "Open-source HyperOS customization module that enables additional interface and system features on Xiaomi devices through supported module managers."
+        },
+        highlights: {
+          ar: [
+            "متوافق مع Magisk وKernelSU وAPatch.",
+            "موجه خصيصاً لهواتف Xiaomi بنظام HyperOS (لا يُنصح بتثبيته على أنظمة أخرى).",
+            "متوفر أيضاً عبر مستودع KernelSU-Modules-Repo (إصدار v2.2.2)."
+          ],
+          en: [
+            "Supports Magisk, KernelSU, and APatch module environments.",
+            "Designed specifically for Xiaomi HyperOS firmware.",
+            "Mirrored on KernelSU-Modules-Repo (noted release v2.2.2)."
+          ]
+        },
+        related: [
+          { label: "KernelSU-Modules-Repo Mirror", url: "https://github.com/KernelSU-Modules-Repo/HyperUnlocked" },
+          { label: "Official README & Notes", url: "https://github.com/ukriu/HyperUnlocked/blob/main/README.md" }
+        ]
+      },
+      {
+        id: "photoncamera",
+        name: "PhotonCamera",
+        owner: "bjzhou",
+        category: "camera",
+        image: "assets/photoncamera.jpg",
+        repoUrl: "https://github.com/bjzhou/PhotonCamera",
+        releasesUrl: "https://github.com/bjzhou/PhotonCamera/releases",
+        tags: ["Open Source", "Photography", "RAW"],
+        compatibility: {
+          ar: "هواتف أندرويد التي تدعم واجهة Camera2 API والتصوير بصيغة RAW (النتائج تختلف حسب مستشعر الكاميرا).",
+          en: "Android devices supporting Camera2 API and RAW capture (results vary by camera sensor)."
+        },
+        desc: {
+          ar: "تطبيق كاميرا مفتوح المصدر لأندرويد يركز على التصوير الفوتوغرافي الثابت ومعالجة الصور الحاسوبية بصيغة RAW لتحسين التفاصيل وتقليل الضوضاء.",
+          en: "Open-source Android camera application focused on static photography and computational RAW image processing for improved detail and reduced noise."
+        },
+        highlights: {
+          ar: [
+            "نسخة bjzhou مطورة ونشطة باستمرار بتحديثات حديثة حتى ديسمبر 2026.",
+            "يركز على التصوير الثابت ومعالجة صور RAW عالية الدقة.",
+            "يمتد من إرث مشروع PhotonCamera الأصلي من eszdman."
+          ],
+          en: [
+            "Actively maintained bjzhou fork with recent releases through December 2026.",
+            "Focused on static photography and computational RAW image processing.",
+            "Continues the work of the original eszdman/PhotonCamera repository."
+          ]
+        },
+        related: [
+          { label: "eszdman/PhotonCamera (Original Repo)", url: "https://github.com/eszdman/PhotonCamera" },
+          { label: "English Documentation (README_EN.md)", url: "https://github.com/bjzhou/PhotonCamera/blob/main/README_EN.md" }
+        ]
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        brandName: "مود هاب",
+        brandTag: "دليل مشاريع أندرويد مفتوحة المصدر",
+        navApps: "المشاريع",
+        navGuides: "الأدلة التقنية",
+        navAbout: "من نحن",
+        navPrivacy: "الخصوصية",
+        navContact: "تواصل ودعم",
+        heroTitle: "دليل تقني لمشاريع أندرويد مفتوحة المصدر على GitHub",
+        heroSubtitle: "مرجع عربي وإنجليزي يجمع مشاريع إدارة النظام، موديولات التخصيص، تطبيقات التصوير الحاسوبي، والأبحاث الأمنية مع شروحات موضوعية وروابط رسمية مباشرة.",
+        exploreCta: "تصفح المشاريع",
+        readGuidesCta: "اقرأ الأدلة التقنية",
+        statProjects: "مشاريع موثقة",
+        statGuides: "أدلة تقنية",
+        statUpstream: "روابط رسمية مباشرة",
+        catAll: "الكل",
+        catRoot: "إدارة الكيرنل والروت",
+        catSecurity: "أبحاث أمنية",
+        catModules: "موديولات",
+        catCamera: "كاميرا",
+        catSaved: "المحفوظة",
+        searchPlaceholder: "ابحث بالاسم أو الوصف...",
+        sortDefault: "الافتراضي",
+        sortName: "الاسم (A-Z)",
+        sortCategory: "التصنيف",
+        emptyTitle: "لا توجد مشاريع مطابقة",
+        emptySubtitle: "جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.",
+        resetFilters: "إعادة تعيين الفلاتر",
+        disclaimerTitle: "ملاحظة شفافية وتوافق قبل الاستخدام",
+        disclaimerText: "هذا الموقع دليل معلوماتي وتعليمي يرتبط مباشرة بالمستودعات الأصلية على GitHub ولا يستضيف ملفات تنفيذية. أدوات الكيرنل والموديولات والأبحاث الأمنية مخصصة للفهم التقني والاختبار على الأجهزة التي تملكها فقط — احرص دائماً على أخذ نسخة احتياطية وقراءة ملف README الرسمي لكل مشروع.",
+        guidesTitle: "الأدلة والشروحات التقنية",
+        guidesSubtitle: "ملخصات تقنية مبسطة وموضوعية تشرح فكرة كل مجال وكيف تتأكد من التوافق والأمان قبل تجربة أي مشروع مفتوح المصدر.",
+        aboutTitle: "من نحن",
+        aboutSubtitle: "نبذة شفافة عن هدف الموقع وطريقة اختيار وتوثيق المشاريع.",
+        privacyTitle: "سياسة الخصوصية وإخلاء المسؤولية",
+        privacySubtitle: "توضح هذه الصفحة كيف يتعامل الموقع مع بيانات المتصفح والروابط الخارجية.",
+        contactTitle: "التواصل ودعم المشروع",
+        contactSubtitle: "اقترح مشروعاً مفتوح المصدر جديداً أو تواصل معنا لتحديث أي رابط أو ملاحظة توافق.",
+        footerNote: "دليل تعليمي لمشاريع أندرويد مفتوحة المصدر على GitHub.",
+        openGithub: "فتح GitHub",
+        releases: "الإصدارات",
+        details: "التفاصيل",
+        highlights: "أبرز النقاط",
+        compatibility: "التوافق والمتطلبات",
+        relatedLinks: "مصادر وروابط ذات صلة",
+        copyUrl: "نسخ الرابط",
+        copied: "تم نسخ الرابط بنجاح",
+        savedAdded: "تمت الإضافة إلى المحفوظة",
+        savedRemoved: "تمت الإزالة من المحفوظة",
+        saveLabel: "حفظ",
+        savedLabel: "محفوظ"
+      },
+      en: {
+        brandName: "ModHub",
+        brandTag: "Open-source Android directory",
+        navApps: "Projects",
+        navGuides: "Guides",
+        navAbout: "About",
+        navPrivacy: "Privacy",
+        navContact: "Contact",
+        heroTitle: "Technical directory of open-source Android projects on GitHub",
+        heroSubtitle: "A bilingual Arabic & English reference for kernel management projects, customization modules, computational photography apps, and security research with direct official links.",
+        exploreCta: "Explore Projects",
+        readGuidesCta: "Read Guides",
+        statProjects: "Documented projects",
+        statGuides: "Technical guides",
+        statUpstream: "Direct upstream links",
+        catAll: "All",
+        catRoot: "Kernel & Root",
+        catSecurity: "Security Research",
+        catModules: "Modules",
+        catCamera: "Camera",
+        catSaved: "Saved",
+        searchPlaceholder: "Search by name, tag, or summary...",
+        sortDefault: "Default",
+        sortName: "Name (A-Z)",
+        sortCategory: "Category",
+        emptyTitle: "No matching projects found",
+        emptySubtitle: "Try adjusting your search query or switching categories.",
+        resetFilters: "Reset filters",
+        disclaimerTitle: "Transparency & compatibility notice",
+        disclaimerText: "This site is an informational and educational directory linking strictly to official upstream GitHub repositories. It does not host APK files or binaries. Kernel tools, modules, and security research are intended solely for learning and testing on hardware you own — always keep backups and read each project's official README.",
+        guidesTitle: "Technical Guides & Overviews",
+        guidesSubtitle: "Clear, objective summaries explaining how each ecosystem works and how to evaluate compatibility and security before experimenting.",
+        aboutTitle: "About ModHub",
+        aboutSubtitle: "Transparent overview of how projects are curated and documented.",
+        privacyTitle: "Privacy Policy & Disclaimer",
+        privacySubtitle: "How this website handles browser storage, external links, and user responsibility.",
+        contactTitle: "Contact & Support",
+        contactSubtitle: "Suggest an open-source project or send feedback about links and compatibility notes.",
+        footerNote: "Educational directory for open-source Android projects on GitHub.",
+        openGithub: "GitHub",
+        releases: "Releases",
+        details: "Details",
+        highlights: "Key Points",
+        compatibility: "Compatibility & Notes",
+        relatedLinks: "Related & Upstream Links",
+        copyUrl: "Copy URL",
+        copied: "Repository URL copied",
+        savedAdded: "Added to saved items",
+        savedRemoved: "Removed from saved items",
+        saveLabel: "Save",
+        savedLabel: "Saved"
+      }
+    };
+
+    const CATEGORY_LABELS = {
+      root: { ar: "إدارة الكيرنل والروت", en: "Kernel & Root" },
+      security: { ar: "أبحاث أمنية", en: "Security Research" },
+      modules: { ar: "موديولات", en: "Modules" },
+      camera: { ar: "كاميرا", en: "Camera" }
+    };
+
+    const GUIDES = [
+      {
+        tag: { ar: "بنية النظام", en: "Architecture" },
+        title: {
+          ar: "كيف يختلف KernelSU عن مديري الروت التقليديين؟",
+          en: "How does KernelSU differ from userspace root managers?"
+        },
+        body: {
+          ar: "بدلاً من الاعتماد الكامل على طبقة المستخدم (Userspace)، ينفّذ KernelSU فحص صلاحيات su داخل نواة Linux نفسها. يدعم الأجهزة الحديثة المبنية على معمارية GKI 2.0 (كيرنل 5.10+) عبر وضعي LKM وGKI. عند التحقق من التوافق، الأهم هو مطابقة واجهة الكيرنل (KMI) وإصدار الفيرموير وليس رقم إصدار أندرويد فقط.",
+          en: "Rather than relying strictly on userspace daemons, KernelSU enforces su permission checks directly inside the Linux kernel. It supports modern GKI 2.0 devices (kernel 5.10+) via LKM and GKI modes. Compatibility depends on matching your kernel module interface (KMI) and firmware build—not just your Android version."
+        }
+      },
+      {
+        tag: { ar: "وعي أمني ودفاعي", en: "Defensive Security" },
+        title: {
+          ar: "نظرة تعليمية على CVE-2026-43284 (Dirty Frag) وأهمية التحديثات",
+          en: "Educational overview of CVE-2026-43284 (Dirty Frag) & patching"
+        },
+        body: {
+          ar: "تصنّف Dirty Frag ضمن فئة ثغرات نواة Linux المرتبطة بمعالجة الذاكرة المؤقتة وتجميع الحزم (IP fragment reassembly / page-cache)، مثل عائلة Dirty Pipe. توضح المشاريع البحثية العامة سبب خطورة بقاء الكيرنل دون ترقيع أمني، وتنصح دائماً بتثبيت أحدث التحديثات الأمنية أو مراجعة أدوات الفحص القابلة للقراءة فقط مثل dirty-frag-check.",
+          en: "Dirty Frag falls under a Linux kernel vulnerability class affecting page-cache and IP fragment reassembly handling, similar in lineage to Dirty Pipe. Public security write-ups demonstrate why running outdated kernels poses privilege-escalation risks and encourage applying vendor patches or verifying exposure with read-only checkers like dirty-frag-check."
+        }
+      },
+      {
+        tag: { ar: "التخصيص والاستقرار", en: "Customization" },
+        title: {
+          ar: "إرشادات التوافق الآمن لموديولات HyperOS",
+          en: "Safe compatibility checklist for HyperOS modules"
+        },
+        body: {
+          ar: "موديولات مثل HyperUnlocked تغيّر خصائص النظام على هواتف شاومي لفتح مزايا الواجهة الإضافية. قبل تثبيت أي موديول: تأكد أن نظامك هو HyperOS فعلاً، اقرأ سجل التغييرات (Changelog) والمشاكل المفتوحة (Issues) في المستودع الرسمي، وتعرّف على طريقة تعطيل الموديول أو إزالته عبر مدير الروت في حال عدم التوافق.",
+          en: "Modules like HyperUnlocked adjust system properties on Xiaomi phones to surface additional UI features. Before installing any module: verify you are running Xiaomi HyperOS, review the repository changelog and open issues, and confirm how to cleanly disable or remove the module through your root manager if anything behaves unexpectedly."
+        }
+      },
+      {
+        tag: { ar: "التصوير الحاسوبي", en: "Photography" },
+        title: {
+          ar: "لماذا يهتم المصورون بـ PhotonCamera وتصوير RAW؟",
+          en: "Why photographers explore PhotonCamera and RAW capture"
+        },
+        body: {
+          ar: "يوفر تطبيق PhotonCamera معالجة حاسوبية مفتوحة المصدر للصور الثابتة بالاعتماد على بيانات المستشعر الخام (RAW) عبر واجهة Camera2 API. يسمح ذلك بتقليل المعالجة الصناعية الزائدة والضوضاء في الإضاءة المنخفضة، مما يمنح تحكماً أفضل في الألوان والتفاصيل — مع تفاوت الأداء حسب دعم الشركة المصنّعة لـ Camera2 API.",
+          en: "PhotonCamera provides open-source computational photography focused on static captures by working directly with RAW sensor data through Android's Camera2 API. This reduces over-sharpening and low-light noise while offering finer detail and color control—though results depend on each device vendor's Camera2 support."
+        }
+      }
+    ];
+
+    function renderStaticPages() {
+      const isAr = state.lang === "ar";
+
+      // Guides
+      document.getElementById("guidesGrid").innerHTML = GUIDES.map((g) => `
+        <article class="guide-card">
+          <div class="guide-meta">${escapeHtml(g.tag[state.lang])}</div>
+          <h3>${escapeHtml(g.title[state.lang])}</h3>
+          <p>${escapeHtml(g.body[state.lang])}</p>
+        </article>
+      `).join("");
+
+      // About
+      document.getElementById("aboutContent").innerHTML = isAr ? `
+        <h3>ما هو مود هاب (ModHub)؟</h3>
+        <p>مود هاب هو دليل مستقل ومفتوح يهدف إلى تنظيم روابط مشاريع أندرويد مفتوحة المصدر المنتشرة على GitHub في واجهة عربية وإنجليزية نظيفة وسهلة البحث.</p>
+        <h3>كيف نختار ونوثق المشاريع؟</h3>
+        <ul>
+          <li>نربط دائماً بالمستودعات الأصلية للمطورين على GitHub دون إعادة رفع أو تعديل أي ملفات.</li>
+          <li>نذكر ملاحظات التوافق والمخاطر التقنية بوضوح لكل مشروع.</li>
+          <li>يتم تخزين قائمة المشاريع في ملف <code class="mono">apps.json</code> مفتوح وبسيط لسهولة المراجعة والتحديث.</li>
+        </ul>
+        <h3>إقرار الشفافية</h3>
+        <p>جميع أسماء المشاريع والعلامات التجارية المذكورة (مثل KernelSU وHyperOS وXiaomi وGitHub) مملوكة لأصحابها الأصليين.</p>
+      ` : `
+        <h3>What is ModHub?</h3>
+        <p>ModHub is an independent, curated directory designed to organize notable open-source Android projects on GitHub into a clean, searchable bilingual interface.</p>
+        <h3>How projects are curated</h3>
+        <ul>
+          <li>Every link points directly to the official upstream GitHub repository—we never re-host APKs or modified binaries.</li>
+          <li>Compatibility requirements and technical caveats are presented transparently.</li>
+          <li>Project metadata lives in a simple <code class="mono">apps.json</code> file for easy auditing and updates.</li>
+        </ul>
+        <h3>Attribution</h3>
+        <p>All project names and trademarks (including KernelSU, HyperOS, Xiaomi, and GitHub) belong to their respective maintainers and owners.</p>
+      `;
+
+      // Privacy
+      document.getElementById("privacyContent").innerHTML = isAr ? `
+        <h3>تجميع البيانات والتخزين المحلي</h3>
+        <p>لا يتطلب الموقع إنشاء حسابات ولا يقوم بتجميع أو بيع بيانات شخصية. يتم حفظ تفضيلاتك فقط (اللغة، الوضع الفاتح/الغامق، وقائمة المشاريع المحفوظة) محلياً داخل متصفحك عبر <code class="mono">localStorage</code> ويمكنك مسحها في أي وقت من إعدادات المتصفح.</p>
+        <h3>الروابط الخارجية</h3>
+        <p>يحتوي الموقع على روابط تؤدي إلى مواقع خارجية أبرزها GitHub. عند مغادرة الموقع، تنطبق سياسة الخصوصية الخاصة بالموقع الخارجي الذي تزوره.</p>
+        <h3>الإعلانات وملفات تعريف الارتباط (مستقبلاً)</h3>
+        <p>في حال تفعيل خدمات إعلانية أو تحليلات مستقبلاً (مثل Google Analytics أو شبكات الإعلانات)، سيتم تحديث هذه السياسة بوضوح لتوضيح ملفات تعريف الارتباط وخيارات التحكم للمستخدم.</p>
+        <h3>إخلاء المسؤولية</h3>
+        <p>المحتوى المعروض لأغراض تعليمية ومعلوماتية فقط. أنت وحدك مسؤول عن التحقق من توافق أي مشروع مع جهازك وقوانين بلدك قبل تجربته.</p>
+        <p style="font-size:12px;color:var(--fg-subtle);">آخر تحديث: ديسمبر 2026</p>
+      ` : `
+        <h3>Data collection & local storage</h3>
+        <p>This website requires no accounts and does not collect or sell personal data. User preferences (language, theme mode, and saved bookmarks) are stored exclusively inside your browser via <code class="mono">localStorage</code> and can be cleared anytime through browser settings.</p>
+        <h3>External links</h3>
+        <p>Project cards link directly to external upstream sites such as GitHub. Once you leave this site, the privacy policies of those third-party platforms apply.</p>
+        <h3>Cookies & analytics notice</h3>
+        <p>If analytics or advertising services are enabled in the future, this policy should be updated to disclose third-party cookies and available opt-out controls.</p>
+        <h3>Disclaimer</h3>
+        <p>All content is provided for informational and educational purposes only. Users are solely responsible for verifying compatibility, legality, and data backups before using any linked software.</p>
+        <p style="font-size:12px;color:var(--fg-subtle);">Last updated: December 2026</p>
+      `;
+
+      // Contact & Support
+      document.getElementById("contactContent").innerHTML = isAr ? `
+        <div class="info-card">
+          <h3>اقترح مشروعاً أو تواصل معنا</h3>
+          <p>لتحديث رابط مستودع أو اقتراح إضافة مشروع أندرويد مفتوح المصدر، يمكنك التواصل عبر البريد الإلكتروني أو فتح Issue في مستودع الموقع على GitHub.</p>
+          <a href="mailto:contact@example.com" class="btn btn-primary btn-sm">contact@example.com</a>
+        </div>
+        <div class="info-card">
+          <h3>دعم استمرار الموقع</h3>
+          <p>إذا ساعدك الدليل أو الشروحات، يمكنك دعم تطوير الموقع وتكاليف الدومين والاستضافة من خلال الروابط أدناه (استبدل هذا الرابط بحسابك قبل النشر).</p>
+          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ko-fi / Buy Me a Coffee</a>
+        </div>
+      ` : `
+        <div class="info-card">
+          <h3>Suggest a project or get in touch</h3>
+          <p>To report a broken link, share compatibility notes, or suggest an open-source Android project, reach out via email or open an issue on the site repository.</p>
+          <a href="mailto:contact@example.com" class="btn btn-primary btn-sm">contact@example.com</a>
+        </div>
+        <div class="info-card">
+          <h3>Support the directory</h3>
+          <p>If you find these guides helpful, you can support ongoing maintenance and hosting costs below (replace with your own link before publishing).</p>
+          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ko-fi / Buy Me a Coffee</a>
+        </div>
+      `;
+    }
+
+    function githubIcon(size = 14) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let state = {
+      apps: FALLBACK_APPS,
+      lang: safeStorage.get("modhub_lang", "ar"),
+      theme: safeStorage.get("modhub_theme", "dark"),
+      view: "apps",
+      category: "all",
+      query: "",
+      sort: "default",
+      saved: safeStorage.getJson("modhub_saved", [])
+    };
+    if (!Array.isArray(state.saved)) state.saved = [];
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || key;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const isLight = state.theme === "light";
+      document.getElementById("sunIcon").classList.toggle("hidden", !isLight);
+      document.getElementById("moonIcon").classList.toggle("hidden", isLight);
+    }
+
+    function applyView(viewName) {
+      const valid = ["apps", "guides", "about", "privacy", "contact"];
+      state.view = valid.includes(viewName) ? viewName : "apps";
+      document.getElementById("heroSection").classList.toggle("hidden", state.view !== "apps");
+      valid.forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("active", v === state.view);
+      });
+      document.querySelectorAll(".nav-link").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-nav") === state.view);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyLanguage() {
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = isAr ? "EN" : "عربي";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+
+      renderApps();
+      renderStaticPages();
+    }
+
+    function getFilteredApps() {
+      const q = state.query.trim().toLowerCase();
+      let list = state.apps.filter((app) => {
+        if (state.category === "saved" && !state.saved.includes(app.id)) return false;
+        if (state.category !== "all" && state.category !== "saved" && app.category !== state.category) return false;
+        if (!q) return true;
+        const hay = [
+          app.name,
+          app.owner,
+          app.category,
+          app.desc?.ar,
+          app.desc?.en,
+          ...(app.highlights?.ar || []),
+          ...(app.highlights?.en || []),
+          ...(app.tags || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+      if (state.sort === "category") list.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      return list;
+    }
+
+    function renderApps() {
+      const apps = getFilteredApps();
+      const grid = document.getElementById("appsGrid");
+      const empty = document.getElementById("emptyState");
+      document.getElementById("statCount").textContent = String(state.apps.length);
+      document.getElementById("savedBadge").textContent = String(state.saved.length);
+
+      if (apps.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = apps.map((app) => {
+        const isSaved = state.saved.includes(app.id);
+        const catLabel = CATEGORY_LABELS[app.category]?.[state.lang] || app.category;
+        const desc = app.desc?.[state.lang] || app.desc?.en || app.desc?.ar || "";
+        const highlights = (app.highlights?.[state.lang] || []).slice(0, 2);
+        const tags = (app.tags || []).slice(0, 3);
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-media">
+                <img src="${escapeHtml(app.image || "assets/kernelsu.jpg")}" alt="${escapeHtml(app.name)}" loading="lazy" />
+                <div class="media-scrim"></div>
+                <span class="media-badge">${escapeHtml(catLabel)}</span>
+                <button type="button" class="save-btn ${isSaved ? "saved" : ""}" data-save-id="${escapeHtml(app.id)}" aria-label="${escapeHtml(isSaved ? t("savedLabel") : t("saveLabel"))}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                  </svg>
+                </button>
+                <div class="media-caption">
+                  <h3>${escapeHtml(app.name)}</h3>
+                  <span class="owner mono">${escapeHtml(app.owner)}</span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <p class="card-desc">${escapeHtml(desc)}</p>
+                ${highlights.length ? `
+                  <ul class="card-highlights">
+                    ${highlights.map((h) => `
+                      <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>${escapeHtml(h)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                ` : ""}
+                <div class="tag-row">
+                  ${tags.map((tag) => `<span class="tag mono">${escapeHtml(tag)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                ${githubIcon(14)}
+                <span>${escapeHtml(t("openGithub"))}</span>
+              </a>
+              ${app.releasesUrl ? `
+                <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <span>${escapeHtml(t("releases"))}</span>
+                </a>
+              ` : ""}
+              <button type="button" class="btn btn-secondary btn-sm" data-detail-id="${escapeHtml(app.id)}">
+                ${escapeHtml(t("details"))}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-save-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleSave(btn.getAttribute("data-save-id")));
+      });
+      grid.querySelectorAll("[data-detail-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-detail-id")));
+      });
+    }
+
+    function toggleSave(id) {
+      if (state.saved.includes(id)) {
+        state.saved = state.saved.filter((x) => x !== id);
+        showToast(t("savedRemoved"));
+      } else {
+        state.saved.push(id);
+        showToast(t("savedAdded"));
+      }
+      safeStorage.set("modhub_saved", JSON.stringify(state.saved));
+      renderApps();
+    }
+
+    function openModal(id) {
+      const app = state.apps.find((a) => a.id === id);
+      if (!app) return;
+      const catLabel = CATEGORY_LABELS[app.category]?.[state.lang] || app.category;
+      const desc = app.desc?.[state.lang] || app.desc?.en || app.desc?.ar || "";
+      const compat = app.compatibility?.[state.lang] || "";
+      const highlights = app.highlights?.[state.lang] || [];
+      const related = app.related || [];
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="card-media">
+          <img src="${escapeHtml(app.image || "assets/kernelsu.jpg")}" alt="${escapeHtml(app.name)}" />
+          <div class="media-scrim"></div>
+          <button type="button" id="closeModalBtn" class="save-btn" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <div class="media-caption">
+            <h2 id="modalTitle" style="margin:0;font-size:21px;font-weight:800;">${escapeHtml(app.name)}</h2>
+            <span class="owner mono">${escapeHtml(app.owner)} · ${escapeHtml(catLabel)}</span>
+          </div>
+        </div>
+        <div class="modal-body">
+          <p class="card-desc">${escapeHtml(desc)}</p>
+
+          ${compat ? `
+            <div>
+              <h3 class="modal-section-title">${escapeHtml(t("compatibility"))}</h3>
+              <div class="compat-box">${escapeHtml(compat)}</div>
+            </div>
+          ` : ""}
+
+          ${highlights.length ? `
+            <div>
+              <h3 class="modal-section-title">${escapeHtml(t("highlights"))}</h3>
+              <ul class="card-highlights" style="font-size:13px;">
+                ${highlights.map((h) => `
+                  <li>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>${escapeHtml(h)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          ` : ""}
+
+          ${related.length ? `
+            <div>
+              <h3 class="modal-section-title">${escapeHtml(t("relatedLinks"))}</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${related.map((item) => `
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="related-link">
+                    <span>${escapeHtml(item.label)}</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--border-soft);">
+            <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
+              ${githubIcon(14)}
+              <span>${escapeHtml(t("openGithub"))}</span>
+            </a>
+            ${app.releasesUrl ? `
+              <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+                <span>${escapeHtml(t("releases"))}</span>
+              </a>
+            ` : ""}
+            <button type="button" id="copyRepoBtn" class="btn btn-secondary">${escapeHtml(t("copyUrl"))}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("open");
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("copyRepoBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(app.repoUrl);
+          showToast(t("copied"));
+        } catch {
+          showToast(app.repoUrl);
+        }
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    async function loadExternalCatalog() {
+      try {
+        const res = await fetch("./apps.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          state.apps = data;
+          renderApps();
+        }
+      } catch {
+        // Silently keep embedded FALLBACK_APPS when opened locally via file://
+      }
+    }
+
+    // Bindings
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const target = el.getAttribute("data-nav");
+        if (el.tagName === "A") e.preventDefault();
+        applyView(target);
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      safeStorage.set("modhub_lang", state.lang);
+      applyLanguage();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      safeStorage.set("modhub_theme", state.theme);
+      applyTheme();
+    });
+
+    document.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.getAttribute("data-category");
+        document.querySelectorAll("[data-category]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderApps();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderApps();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderApps();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all";
+      state.query = "";
+      state.sort = "default";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      document.querySelectorAll("[data-category]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-category") === "all");
+      });
+      renderApps();
+    });
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Init
+    applyTheme();
+    applyLanguage();
+    loadExternalCatalog();
+  </script>
+</body>
+</html>

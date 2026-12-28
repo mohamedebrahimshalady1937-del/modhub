@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedebrahimshalady1937-del.github.io/modhub/sitemap.xml
