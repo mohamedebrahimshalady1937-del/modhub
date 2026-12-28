@@ -1,5 +1,68 @@
 [
   {
+    "id": "smoothcam",
+    "name": "Smooth Cam 6.0",
+    "owner": "SmoothCam",
+    "category": "camera",
+    "sourceType": "play",
+    "featuredBadge": {
+      "ar": "لايف فوتو · Live Photo",
+      "en": "Live Photo"
+    },
+    "image": "assets/smoothcam.jpg",
+    "repoUrl": "https://play.google.com/store/apps/details?id=com.smoothcam.camera.web.id",
+    "releasesUrl": "https://camsmooth.com/",
+    "telegramUrl": "https://t.me/MODHUP_XOX",
+    "tags": [
+      "Live Photo",
+      "Smooth Zoom",
+      "4K & LUTs",
+      "8 Modes"
+    ],
+    "compatibility": {
+      "ar": "أجهزة أندرويد 7.0 فأحدث (يستهدف أندرويد 16 — حجم APK حوالي 97 ميجابايت). بعض الميزات مثل 0.6x أو الفوكس اليدوي أو التصوير البطيء تعتمد على دعم هاردوير الكاميرا وCamera2 API.",
+      "en": "Android 7.0+ (targets Android 16; APK ~97 MB). Hardware-dependent features such as 0.6x ultrawide switching, manual focus, and high-speed slow motion require Camera2 API / sensor support."
+    },
+    "desc": {
+      "ar": "كاميرا سينمائية متكاملة لأندرويد تتصدرها ميزة Live Photo (الصور الحية) الأكثر بحثاً، مع 8 أوضاع تصوير كاملة، وعجلة زووم قوسية سلسة (Arc Zoom)، وعزل سينمائي 5 أشكال بوكيه، ودعم فلاتر 3D LUT.",
+      "en": "Cinema-grade Android camera headlined by Live Photo — the #1 most-requested feature — paired with 8 full shooting modes, the Arc Zoom Wheel, 5 cinematic bokeh styles, and live .cube 3D LUT color grading."
+    },
+    "highlights": {
+      "ar": [
+        "⭐ لايف فوتو (Live Photo) في المقدمة: التقاط لحظات حية متحركة بجانب الصورة الثابتة مباشرة من وضع Photo.",
+        "8 أوضاع تصوير كاملة: Photo، Cinematic، Video، Slo-Mo، Time-Lapse (2x–60x)، Portrait، Pro، وFilters.",
+        "عجلة زووم قوسية سلسة (Arc Zoom Wheel): زووم A↔B Smooth Glide ومحرر منحنى سرعة Bezier وتبديل عدسة 0.6x.",
+        "وضع Photo المتقدم: QuickTake بالضغط المطول، دمج HDR+ (5 صور)، Night Stack (4 صور)، Digicam 2000، Blind Selfie، Beat Dump، وLong Exposure.",
+        "وضع Cinematic الاحترافي: عزل AI Depth (Off/Lite/AI)، 5 أشكال بوكيه (Normal، Polygon، Cat's Eye، Swirly، Anamorphic f/1.4–f/16)، Rack Focus، مقارنة Split 50/50، وخريطة عمق 3D.",
+        "الفيديو والتثبيت: دقة 720p / 1080p / 2K / 4K مع إيقاف واستئناف في ملف واحد، تثبيت EIS، وقفل أفق كامل 360° Horizon Lock.",
+        "الألوان والـ LUTs: مكتبة .cube 3D LUT مخصصة (كثافة 25%–100% وApple Log 2 Restore وLOG)، مع 10 أنماط تصوير ولوحة Tone × Warmth ثنائية الأبعاد وإطار سينمائي 2.39:1.",
+        "وضع Pro وأدوات المخرجين: ISO وسرعة غالق يدوية عبر Camera2، Focus Peaking، Histogram فوري، عداد صوت VU مع موجة، وفحص هاردوير الكاميرا وتصدير التقرير .txt.",
+        "استوديو العلامة المائية ومحرر مدمج: قوالب Classic وLiquid Glass وCinema EXIF وPolaroid، محرر صور سريع، شبكات 3×3 والنسبة الذهبية ومناطق أمان TikTok/Instagram/Snapchat."
+      ],
+      "en": [
+        "⭐ Live Photo First: Capture moving moments right inside Photo mode—the headline feature users search for most.",
+        "8 Complete Shooting Modes: Photo, Cinematic, Video, Slo-Mo, Time-Lapse (2x–60x), Portrait, Pro, and Filters.",
+        "Arc Zoom Wheel & Liquid Glass UI: Semicircular 35mm-equivalent zoom dial, A↔B Smooth Glide, Bezier Zoom Curve Editor, and 0.6x ultrawide switching.",
+        "Expanded Photo Suite: QuickTake hold-to-record, HDR+ 5-Shot Fusion, Night Stack 4-Shot, Depth Blur lock, Digicam 2000, Blind Selfie, Beat Dump, and Long Exposure.",
+        "Cinematic Mode: On-device AI depth bokeh (Off/Lite/AI), 5 aperture bokeh styles (Normal, Polygon, Cat's Eye, Swirly, Anamorphic f/1.4–f/16.0), Rack Focus, Split 50/50 live compare, and Live 3D AI Depth Map.",
+        "Video & Stabilization: 720p / 1080p / 2K / 4K with pause/resume in a single file, EIS stabilization, 360° Full Horizon Lock, Slow Motion, and Time-Lapse (2x–60x).",
+        "Color & 3D LUT Engine: Custom .cube 3D LUT library (25%–100% intensity, Apple Log 2 Restore, flat LOG), 10 Photographic Styles, 2D Tone × Warmth Palette, and Cinema 2.39:1 scope matte.",
+        "Pro Controls & Viewfinder HUDs: True Camera2 manual ISO & Shutter Speed, manual EV/WB/Focus, Luminance Histogram, Focus Peaking, live Pro Audio dBFS VU Meter + Waveform, and exportable Hardware Audit (.txt).",
+        "Watermark Studio & Built-in Editor: Classic, Liquid Glass, Cinema EXIF, and Polaroid frames; quick gallery editor (brightness, rotate, crop); 3×3 / Golden Ratio / Crosshair grids and TikTok/Instagram/Snapchat safe zones."
+      ]
+    },
+    "related": [
+      {
+        "label": "SmoothCam Official Guide & Info (camsmooth.com)",
+        "url": "https://camsmooth.com/"
+      },
+      {
+        "label": "Uptodown Mirror (Smooth Cam v5.1 APK)",
+        "url": "https://smooth-cam.en.uptodown.com/android"
+      }
+    ]
+  },
+  {
     "id": "kernelsu",
     "name": "KernelSU",
     "owner": "tiann",

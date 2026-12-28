@@ -516,6 +516,26 @@
       -webkit-backdrop-filter: blur(8px);
     }
 
+    .media-badges {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: calc(100% - 62px);
+    }
+
+    .media-badges .media-badge {
+      position: static;
+    }
+
+    .featured-badge {
+      background: rgba(15, 118, 110, 0.92);
+      border-color: rgba(45, 212, 191, 0.6);
+      color: #ffffff;
+    }
+
     .save-btn {
       position: absolute;
       top: 12px;
@@ -985,11 +1005,11 @@
 
         <div class="hero-stats">
           <div>
-            <div class="stat-num" id="statCount">4</div>
+            <div class="stat-num" id="statCount">5</div>
             <div class="stat-label" data-i18n="statProjects">مشاريع موثقة</div>
           </div>
           <div>
-            <div class="stat-num">4</div>
+            <div class="stat-num" id="statGuides">5</div>
             <div class="stat-label" data-i18n="statGuides">أدلة تقنية</div>
           </div>
           <div>
@@ -1171,143 +1191,250 @@
 
     // Embedded fallback matching apps.json (used automatically if opened via file:// without HTTP server)
     const FALLBACK_APPS = [
+  {
+    "id": "smoothcam",
+    "name": "Smooth Cam 6.0",
+    "owner": "SmoothCam",
+    "category": "camera",
+    "sourceType": "play",
+    "featuredBadge": {
+      "ar": "لايف فوتو · Live Photo",
+      "en": "Live Photo"
+    },
+    "image": "assets/smoothcam.jpg",
+    "repoUrl": "https://play.google.com/store/apps/details?id=com.smoothcam.camera.web.id",
+    "releasesUrl": "https://camsmooth.com/",
+    "telegramUrl": "https://t.me/MODHUP_XOX",
+    "tags": [
+      "Live Photo",
+      "Smooth Zoom",
+      "4K & LUTs",
+      "8 Modes"
+    ],
+    "compatibility": {
+      "ar": "أجهزة أندرويد 7.0 فأحدث (يستهدف أندرويد 16 — حجم APK حوالي 97 ميجابايت). بعض الميزات مثل 0.6x أو الفوكس اليدوي أو التصوير البطيء تعتمد على دعم هاردوير الكاميرا وCamera2 API.",
+      "en": "Android 7.0+ (targets Android 16; APK ~97 MB). Hardware-dependent features such as 0.6x ultrawide switching, manual focus, and high-speed slow motion require Camera2 API / sensor support."
+    },
+    "desc": {
+      "ar": "كاميرا سينمائية متكاملة لأندرويد تتصدرها ميزة Live Photo (الصور الحية) الأكثر بحثاً، مع 8 أوضاع تصوير كاملة، وعجلة زووم قوسية سلسة (Arc Zoom)، وعزل سينمائي 5 أشكال بوكيه، ودعم فلاتر 3D LUT.",
+      "en": "Cinema-grade Android camera headlined by Live Photo — the #1 most-requested feature — paired with 8 full shooting modes, the Arc Zoom Wheel, 5 cinematic bokeh styles, and live .cube 3D LUT color grading."
+    },
+    "highlights": {
+      "ar": [
+        "⭐ لايف فوتو (Live Photo) في المقدمة: التقاط لحظات حية متحركة بجانب الصورة الثابتة مباشرة من وضع Photo.",
+        "8 أوضاع تصوير كاملة: Photo، Cinematic، Video، Slo-Mo، Time-Lapse (2x–60x)، Portrait، Pro، وFilters.",
+        "عجلة زووم قوسية سلسة (Arc Zoom Wheel): زووم A↔B Smooth Glide ومحرر منحنى سرعة Bezier وتبديل عدسة 0.6x.",
+        "وضع Photo المتقدم: QuickTake بالضغط المطول، دمج HDR+ (5 صور)، Night Stack (4 صور)، Digicam 2000، Blind Selfie، Beat Dump، وLong Exposure.",
+        "وضع Cinematic الاحترافي: عزل AI Depth (Off/Lite/AI)، 5 أشكال بوكيه (Normal، Polygon، Cat's Eye، Swirly، Anamorphic f/1.4–f/16)، Rack Focus، مقارنة Split 50/50، وخريطة عمق 3D.",
+        "الفيديو والتثبيت: دقة 720p / 1080p / 2K / 4K مع إيقاف واستئناف في ملف واحد، تثبيت EIS، وقفل أفق كامل 360° Horizon Lock.",
+        "الألوان والـ LUTs: مكتبة .cube 3D LUT مخصصة (كثافة 25%–100% وApple Log 2 Restore وLOG)، مع 10 أنماط تصوير ولوحة Tone × Warmth ثنائية الأبعاد وإطار سينمائي 2.39:1.",
+        "وضع Pro وأدوات المخرجين: ISO وسرعة غالق يدوية عبر Camera2، Focus Peaking، Histogram فوري، عداد صوت VU مع موجة، وفحص هاردوير الكاميرا وتصدير التقرير .txt.",
+        "استوديو العلامة المائية ومحرر مدمج: قوالب Classic وLiquid Glass وCinema EXIF وPolaroid، محرر صور سريع، شبكات 3×3 والنسبة الذهبية ومناطق أمان TikTok/Instagram/Snapchat."
+      ],
+      "en": [
+        "⭐ Live Photo First: Capture moving moments right inside Photo mode—the headline feature users search for most.",
+        "8 Complete Shooting Modes: Photo, Cinematic, Video, Slo-Mo, Time-Lapse (2x–60x), Portrait, Pro, and Filters.",
+        "Arc Zoom Wheel & Liquid Glass UI: Semicircular 35mm-equivalent zoom dial, A↔B Smooth Glide, Bezier Zoom Curve Editor, and 0.6x ultrawide switching.",
+        "Expanded Photo Suite: QuickTake hold-to-record, HDR+ 5-Shot Fusion, Night Stack 4-Shot, Depth Blur lock, Digicam 2000, Blind Selfie, Beat Dump, and Long Exposure.",
+        "Cinematic Mode: On-device AI depth bokeh (Off/Lite/AI), 5 aperture bokeh styles (Normal, Polygon, Cat's Eye, Swirly, Anamorphic f/1.4–f/16.0), Rack Focus, Split 50/50 live compare, and Live 3D AI Depth Map.",
+        "Video & Stabilization: 720p / 1080p / 2K / 4K with pause/resume in a single file, EIS stabilization, 360° Full Horizon Lock, Slow Motion, and Time-Lapse (2x–60x).",
+        "Color & 3D LUT Engine: Custom .cube 3D LUT library (25%–100% intensity, Apple Log 2 Restore, flat LOG), 10 Photographic Styles, 2D Tone × Warmth Palette, and Cinema 2.39:1 scope matte.",
+        "Pro Controls & Viewfinder HUDs: True Camera2 manual ISO & Shutter Speed, manual EV/WB/Focus, Luminance Histogram, Focus Peaking, live Pro Audio dBFS VU Meter + Waveform, and exportable Hardware Audit (.txt).",
+        "Watermark Studio & Built-in Editor: Classic, Liquid Glass, Cinema EXIF, and Polaroid frames; quick gallery editor (brightness, rotate, crop); 3×3 / Golden Ratio / Crosshair grids and TikTok/Instagram/Snapchat safe zones."
+      ]
+    },
+    "related": [
       {
-        id: "kernelsu",
-        name: "KernelSU",
-        owner: "tiann",
-        category: "root",
-        image: "assets/kernelsu.jpg",
-        repoUrl: "https://github.com/tiann/KernelSU",
-        releasesUrl: "https://github.com/tiann/KernelSU/releases",
-        tags: ["GKI 2.0", "Kernel 5.10+", "Open Source"],
-        compatibility: {
-          ar: "أجهزة Android GKI 2.0 (كيرنل 5.10 فأحدث)، أو بناء يدوي للكيرنلات الأقدم (4.14+).",
-          en: "Android GKI 2.0 devices (kernel 5.10+), or manual kernel builds for older kernels (4.14+)."
-        },
-        desc: {
-          ar: "مشروع مفتوح المصدر لإدارة صلاحيات النظام على مستوى نواة أندرويد (Kernel). يتيح التحكم الدقيق في صلاحيات التطبيقات عبر App Profiles ويدعم وضعي GKI وLKM.",
-          en: "Open-source kernel-based superuser management solution for Android. Provides granular permission control via App Profiles and supports both GKI and LKM modes."
-        },
-        highlights: {
-          ar: [
-            "تنفيذ فحص صلاحيات su مباشرة داخل نواة Linux.",
-            "دعم وضعي التثبيت GKI وLKM عبر تطبيق Manager الرسمي.",
-            "دعم الموديولات وملفات صلاحيات مخصصة لكل تطبيق (App Profiles)."
-          ],
-          en: [
-            "Performs su permission checks directly inside the Linux kernel.",
-            "Supports both GKI and LKM modes via the official Manager app.",
-            "Supports modular mounting and per-app permission profiles."
-          ]
-        },
-        related: [
-          { label: "KernelSU-Next (Community Fork)", url: "https://github.com/KernelSU-Next/KernelSU-Next" },
-          { label: "awesome-kernelsu (Ecosystem Overview)", url: "https://github.com/fynks/awesome-kernelsu" }
-        ]
+        "label": "SmoothCam Official Guide & Info (camsmooth.com)",
+        "url": "https://camsmooth.com/"
       },
       {
-        id: "dirtyfrag",
-        name: "DirtyFrag",
-        owner: "mitschud",
-        category: "security",
-        image: "assets/dirtyfrag.jpg",
-        repoUrl: "https://github.com/mitschud/DirtyFrag",
-        releasesUrl: "https://github.com/mitschud/DirtyFrag/releases",
-        tags: ["CVE-2026-43284", "Security Research", "Linux Kernel"],
-        compatibility: {
-          ar: "مشروع بحثي/أمني يخص نواة Linux/Android المتأثرة بثغرة CVE-2026-43284. للاطلاع البحثي والدفاعي فقط على الأنظمة التي تملكها.",
-          en: "Security research project documenting CVE-2026-43284 behavior on unpatched kernels. Intended for educational review and defensive awareness on owned devices."
-        },
-        desc: {
-          ar: "مشروع بحثي مفتوح المصدر يوثق سلوك ثغرة الذاكرة المؤقتة (page-cache) المعروفة بـ CVE-2026-43284 في نواة Linux/Android، ويوضح كيف تُزال التغييرات تلقائياً بعد إعادة التشغيل.",
-          en: "Open-source security research project examining the CVE-2026-43284 page-cache vulnerability class in Linux/Android kernels, focusing on ephemeral behavior that resets on reboot."
-        },
-        highlights: {
-          ar: [
-            "يوثّق طبيعة الثغرة CVE-2026-43284 وأهمية تحديثات الأمان الدورية للكيرنل.",
-            "يوضح طبيعة التغييرات المؤقتة التي لا تبقى بعد إعادة التشغيل (Ephemeral).",
-            "مرتبط بالأبحاث المرجعية الأصلية للباحثين الأمنيين حول Dirty Frag."
-          ],
-          en: [
-            "Documents CVE-2026-43284 behavior and highlights the importance of kernel security patching.",
-            "Examines ephemeral runtime state that clears cleanly upon reboot.",
-            "References the original public security research behind Dirty Frag."
-          ]
-        },
-        related: [
-          { label: "V4bel/dirtyfrag (Security Write-up & Research)", url: "https://github.com/V4bel/dirtyfrag" },
-          { label: "haydenjames/dirty-frag-check (Read-only Checker)", url: "https://github.com/haydenjames/dirty-frag-check" }
-        ]
-      },
-      {
-        id: "hyperunlocked",
-        name: "HyperUnlocked",
-        owner: "ukriu",
-        category: "modules",
-        image: "assets/hyperunlocked.jpg",
-        repoUrl: "https://github.com/ukriu/HyperUnlocked",
-        releasesUrl: "https://github.com/KernelSU-Modules-Repo/HyperUnlocked/releases",
-        tags: ["HyperOS", "Xiaomi", "System Module"],
-        compatibility: {
-          ar: "أجهزة Xiaomi وRedmi وPOCO العاملة بنظام HyperOS (متوافق مع Magisk وKernelSU وAPatch).",
-          en: "Xiaomi, Redmi, and POCO devices running HyperOS (compatible with Magisk, KernelSU, and APatch)."
-        },
-        desc: {
-          ar: "موديول تخصيص مفتوح المصدر لأنظمة HyperOS يهدف إلى تفعيل مزايا الواجهة والنظام الإضافية على أجهزة شاومي الاقتصادية والمتوسطة بطريقة قابلة للإزالة عبر مدير الموديولات.",
-          en: "Open-source HyperOS customization module that enables additional interface and system features on Xiaomi devices through supported module managers."
-        },
-        highlights: {
-          ar: [
-            "متوافق مع Magisk وKernelSU وAPatch.",
-            "موجه خصيصاً لهواتف Xiaomi بنظام HyperOS (لا يُنصح بتثبيته على أنظمة أخرى).",
-            "متوفر أيضاً عبر مستودع KernelSU-Modules-Repo (إصدار v2.2.2)."
-          ],
-          en: [
-            "Supports Magisk, KernelSU, and APatch module environments.",
-            "Designed specifically for Xiaomi HyperOS firmware.",
-            "Mirrored on KernelSU-Modules-Repo (noted release v2.2.2)."
-          ]
-        },
-        related: [
-          { label: "KernelSU-Modules-Repo Mirror", url: "https://github.com/KernelSU-Modules-Repo/HyperUnlocked" },
-          { label: "Official README & Notes", url: "https://github.com/ukriu/HyperUnlocked/blob/main/README.md" }
-        ]
-      },
-      {
-        id: "photoncamera",
-        name: "PhotonCamera",
-        owner: "bjzhou",
-        category: "camera",
-        image: "assets/photoncamera.jpg",
-        repoUrl: "https://github.com/bjzhou/PhotonCamera",
-        releasesUrl: "https://github.com/bjzhou/PhotonCamera/releases",
-        tags: ["Open Source", "Photography", "RAW"],
-        compatibility: {
-          ar: "هواتف أندرويد التي تدعم واجهة Camera2 API والتصوير بصيغة RAW (النتائج تختلف حسب مستشعر الكاميرا).",
-          en: "Android devices supporting Camera2 API and RAW capture (results vary by camera sensor)."
-        },
-        desc: {
-          ar: "تطبيق كاميرا مفتوح المصدر لأندرويد يركز على التصوير الفوتوغرافي الثابت ومعالجة الصور الحاسوبية بصيغة RAW لتحسين التفاصيل وتقليل الضوضاء.",
-          en: "Open-source Android camera application focused on static photography and computational RAW image processing for improved detail and reduced noise."
-        },
-        highlights: {
-          ar: [
-            "نسخة bjzhou مطورة ونشطة باستمرار بتحديثات حديثة حتى ديسمبر 2026.",
-            "يركز على التصوير الثابت ومعالجة صور RAW عالية الدقة.",
-            "يمتد من إرث مشروع PhotonCamera الأصلي من eszdman."
-          ],
-          en: [
-            "Actively maintained bjzhou fork with recent releases through December 2026.",
-            "Focused on static photography and computational RAW image processing.",
-            "Continues the work of the original eszdman/PhotonCamera repository."
-          ]
-        },
-        related: [
-          { label: "eszdman/PhotonCamera (Original Repo)", url: "https://github.com/eszdman/PhotonCamera" },
-          { label: "English Documentation (README_EN.md)", url: "https://github.com/bjzhou/PhotonCamera/blob/main/README_EN.md" }
-        ]
+        "label": "Uptodown Mirror (Smooth Cam v5.1 APK)",
+        "url": "https://smooth-cam.en.uptodown.com/android"
       }
-    ];
+    ]
+  },
+  {
+    "id": "kernelsu",
+    "name": "KernelSU",
+    "owner": "tiann",
+    "category": "root",
+    "image": "assets/kernelsu.jpg",
+    "repoUrl": "https://github.com/tiann/KernelSU",
+    "releasesUrl": "https://github.com/tiann/KernelSU/releases",
+    "tags": [
+      "GKI 2.0",
+      "Kernel 5.10+",
+      "Open Source"
+    ],
+    "compatibility": {
+      "ar": "أجهزة Android GKI 2.0 (كيرنل 5.10 فأحدث)، أو بناء يدوي للكيرنلات الأقدم (4.14+).",
+      "en": "Android GKI 2.0 devices (kernel 5.10+), or manual kernel builds for older kernels (4.14+)."
+    },
+    "desc": {
+      "ar": "مشروع مفتوح المصدر لإدارة صلاحيات النظام على مستوى نواة أندرويد (Kernel). يتيح التحكم الدقيق في صلاحيات التطبيقات عبر App Profiles ويدعم وضعي GKI وLKM.",
+      "en": "Open-source kernel-based superuser management solution for Android. Provides granular permission control via App Profiles and supports both GKI and LKM modes."
+    },
+    "highlights": {
+      "ar": [
+        "تنفيذ فحص صلاحيات su مباشرة داخل نواة Linux.",
+        "دعم وضعي التثبيت GKI وLKM عبر تطبيق Manager الرسمي.",
+        "دعم الموديولات وملفات صلاحيات مخصصة لكل تطبيق (App Profiles)."
+      ],
+      "en": [
+        "Performs su permission checks directly inside the Linux kernel.",
+        "Supports both GKI and LKM modes via the official Manager app.",
+        "Supports modular mounting and per-app permission profiles."
+      ]
+    },
+    "related": [
+      {
+        "label": "KernelSU-Next (Community Fork)",
+        "url": "https://github.com/KernelSU-Next/KernelSU-Next"
+      },
+      {
+        "label": "awesome-kernelsu (Ecosystem Overview)",
+        "url": "https://github.com/fynks/awesome-kernelsu"
+      }
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
+  },
+  {
+    "id": "dirtyfrag",
+    "name": "DirtyFrag",
+    "owner": "mitschud",
+    "category": "security",
+    "image": "assets/dirtyfrag.jpg",
+    "repoUrl": "https://github.com/mitschud/DirtyFrag",
+    "releasesUrl": "https://github.com/mitschud/DirtyFrag/releases",
+    "tags": [
+      "CVE-2026-43284",
+      "Security Research",
+      "Linux Kernel"
+    ],
+    "compatibility": {
+      "ar": "مشروع بحثي/أمني يخص نواة Linux/Android المتأثرة بثغرة CVE-2026-43284. للاطلاع البحثي والدفاعي فقط على الأنظمة التي تملكها.",
+      "en": "Security research project documenting CVE-2026-43284 behavior on unpatched kernels. Intended for educational review and defensive awareness on owned devices."
+    },
+    "desc": {
+      "ar": "مشروع بحثي مفتوح المصدر يوثق سلوك ثغرة الذاكرة المؤقتة (page-cache) المعروفة بـ CVE-2026-43284 في نواة Linux/Android، ويوضح كيف تُزال التغييرات تلقائياً بعد إعادة التشغيل.",
+      "en": "Open-source security research project examining the CVE-2026-43284 page-cache vulnerability class in Linux/Android kernels, focusing on ephemeral behavior that resets on reboot."
+    },
+    "highlights": {
+      "ar": [
+        "يوثّق طبيعة الثغرة CVE-2026-43284 وأهمية تحديثات الأمان الدورية للكيرنل.",
+        "يوضح طبيعة التغييرات المؤقتة التي لا تبقى بعد إعادة التشغيل (Ephemeral).",
+        "مرتبط بالأبحاث المرجعية الأصلية للباحثين الأمنيين حول Dirty Frag."
+      ],
+      "en": [
+        "Documents CVE-2026-43284 behavior and highlights the importance of kernel security patching.",
+        "Examines ephemeral runtime state that clears cleanly upon reboot.",
+        "References the original public security research behind Dirty Frag."
+      ]
+    },
+    "related": [
+      {
+        "label": "V4bel/dirtyfrag (Security Write-up & Research)",
+        "url": "https://github.com/V4bel/dirtyfrag"
+      },
+      {
+        "label": "haydenjames/dirty-frag-check (Read-only Checker)",
+        "url": "https://github.com/haydenjames/dirty-frag-check"
+      }
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
+  },
+  {
+    "id": "hyperunlocked",
+    "name": "HyperUnlocked",
+    "owner": "ukriu",
+    "category": "modules",
+    "image": "assets/hyperunlocked.jpg",
+    "repoUrl": "https://github.com/ukriu/HyperUnlocked",
+    "releasesUrl": "https://github.com/KernelSU-Modules-Repo/HyperUnlocked/releases",
+    "tags": [
+      "HyperOS",
+      "Xiaomi",
+      "System Module"
+    ],
+    "compatibility": {
+      "ar": "أجهزة Xiaomi وRedmi وPOCO العاملة بنظام HyperOS (متوافق مع Magisk وKernelSU وAPatch).",
+      "en": "Xiaomi, Redmi, and POCO devices running HyperOS (compatible with Magisk, KernelSU, and APatch)."
+    },
+    "desc": {
+      "ar": "موديول تخصيص مفتوح المصدر لأنظمة HyperOS يهدف إلى تفعيل مزايا الواجهة والنظام الإضافية على أجهزة شاومي الاقتصادية والمتوسطة بطريقة قابلة للإزالة عبر مدير الموديولات.",
+      "en": "Open-source HyperOS customization module that enables additional interface and system features on Xiaomi devices through supported module managers."
+    },
+    "highlights": {
+      "ar": [
+        "متوافق مع Magisk وKernelSU وAPatch.",
+        "موجه خصيصاً لهواتف Xiaomi بنظام HyperOS (لا يُنصح بتثبيته على أنظمة أخرى).",
+        "متوفر أيضاً عبر مستودع KernelSU-Modules-Repo (إصدار v2.2.2)."
+      ],
+      "en": [
+        "Supports Magisk, KernelSU, and APatch module environments.",
+        "Designed specifically for Xiaomi HyperOS firmware.",
+        "Mirrored on KernelSU-Modules-Repo (noted release v2.2.2)."
+      ]
+    },
+    "related": [
+      {
+        "label": "KernelSU-Modules-Repo Mirror",
+        "url": "https://github.com/KernelSU-Modules-Repo/HyperUnlocked"
+      },
+      {
+        "label": "Official README & Notes",
+        "url": "https://github.com/ukriu/HyperUnlocked/blob/main/README.md"
+      }
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
+  },
+  {
+    "id": "photoncamera",
+    "name": "PhotonCamera",
+    "owner": "bjzhou",
+    "category": "camera",
+    "image": "assets/photoncamera.jpg",
+    "repoUrl": "https://github.com/bjzhou/PhotonCamera",
+    "releasesUrl": "https://github.com/bjzhou/PhotonCamera/releases",
+    "tags": [
+      "Open Source",
+      "Photography",
+      "RAW"
+    ],
+    "compatibility": {
+      "ar": "هواتف أندرويد التي تدعم واجهة Camera2 API والتصوير بصيغة RAW (النتائج تختلف حسب مستشعر الكاميرا).",
+      "en": "Android devices supporting Camera2 API and RAW capture (results vary by camera sensor)."
+    },
+    "desc": {
+      "ar": "تطبيق كاميرا مفتوح المصدر لأندرويد يركز على التصوير الفوتوغرافي الثابت ومعالجة الصور الحاسوبية بصيغة RAW لتحسين التفاصيل وتقليل الضوضاء.",
+      "en": "Open-source Android camera application focused on static photography and computational RAW image processing for improved detail and reduced noise."
+    },
+    "highlights": {
+      "ar": [
+        "نسخة bjzhou مطورة ونشطة باستمرار بتحديثات حديثة حتى ديسمبر 2026.",
+        "يركز على التصوير الثابت ومعالجة صور RAW عالية الدقة.",
+        "يمتد من إرث مشروع PhotonCamera الأصلي من eszdman."
+      ],
+      "en": [
+        "Actively maintained bjzhou fork with recent releases through December 2026.",
+        "Focused on static photography and computational RAW image processing.",
+        "Continues the work of the original eszdman/PhotonCamera repository."
+      ]
+    },
+    "related": [
+      {
+        "label": "eszdman/PhotonCamera (Original Repo)",
+        "url": "https://github.com/eszdman/PhotonCamera"
+      },
+      {
+        "label": "English Documentation (README_EN.md)",
+        "url": "https://github.com/bjzhou/PhotonCamera/blob/main/README_EN.md"
+      }
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
+  }
+];
 
     const I18N = {
       ar: {
@@ -1350,6 +1477,8 @@
         contactSubtitle: "اقترح مشروعاً مفتوح المصدر جديداً أو تواصل معنا لتحديث أي رابط أو ملاحظة توافق.",
         footerNote: "دليل تعليمي لمشاريع أندرويد مفتوحة المصدر على GitHub.",
         openGithub: "فتح في GitHub",
+        openPlay: "فتح في Google Play",
+        infoPage: "الموقع الرسمي",
         releases: "الإصدارات",
         details: "التفاصيل",
         highlights: "أبرز النقاط",
@@ -1408,6 +1537,8 @@
         contactSubtitle: "Suggest an open-source project or send feedback about links and compatibility notes.",
         footerNote: "Educational directory for open-source Android projects on GitHub.",
         openGithub: "Open on GitHub",
+        openPlay: "Open on Google Play",
+        infoPage: "Official Info",
         releases: "Releases",
         details: "Details",
         highlights: "Key Points",
@@ -1436,6 +1567,17 @@
     };
 
     const GUIDES = [
+      {
+        tag: { ar: "لايف فوتو والتصوير السينمائي", en: "Live Photo & Cinema" },
+        title: {
+          ar: "Smooth Cam 6.0: ميزة Live Photo (الصور الحية) وأهم الأوضاع",
+          en: "Smooth Cam 6.0: Live Photo & all 8 shooting modes"
+        },
+        body: {
+          ar: "أكثر ميزة يبحث عنها المستخدمون في Smooth Cam 6.0 هي Live Photo (الصور الحية) داخل وضع Photo لتوثيق اللحظات المتحركة بجانب الصورة الثابتة. يجمع التطبيق 8 أوضاع تصوير كاملة (Photo، Cinematic، Video، Slo-Mo، Time-Lapse، Portrait، Pro، Filters)، مع عجلة زووم قوسية سلسة (Arc Zoom Wheel)، وعزل سينمائي 5 أشكال بوكيه، ودعم فلاتر .cube 3D LUT، وتصوير HDR+ (5 صور) وNight Stack (4 صور) وفيديو حتى 4K مع قفل أفق 360°.",
+          en: "The #1 feature users look for in Smooth Cam 6.0 is Live Photo inside Photo mode, capturing dynamic motion alongside still frames. It combines 8 complete shooting modes (Photo, Cinematic, Video, Slo-Mo, Time-Lapse, Portrait, Pro, Filters) with the semicircular Arc Zoom Wheel, 5 cinematic bokeh styles, live .cube 3D LUTs, 5-shot HDR+ Fusion, 4-shot Night Stack, and 4K video with 360° Horizon Lock."
+        }
+      },
       {
         tag: { ar: "بنية النظام", en: "Architecture" },
         title: {
@@ -1572,6 +1714,22 @@
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`;
     }
 
+    function playIcon(size = 14) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>`;
+    }
+
+    function sourceIcon(app, size = 14) {
+      return app.sourceType === "play" ? playIcon(size) : githubIcon(size);
+    }
+
+    function sourceLabel(app) {
+      return app.sourceType === "play" ? t("openPlay") : t("openGithub");
+    }
+
+    function releasesLabel(app) {
+      return app.sourceType === "play" ? t("infoPage") : t("releases");
+    }
+
     function githubIcon(size = 14) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`;
     }
@@ -1676,6 +1834,8 @@
       const grid = document.getElementById("appsGrid");
       const empty = document.getElementById("emptyState");
       document.getElementById("statCount").textContent = String(state.apps.length);
+      const sg = document.getElementById("statGuides");
+      if (sg) sg.textContent = String(GUIDES.length);
       document.getElementById("savedBadge").textContent = String(state.saved.length);
 
       if (apps.length === 0) {
@@ -1689,7 +1849,8 @@
         const isSaved = state.saved.includes(app.id);
         const catLabel = CATEGORY_LABELS[app.category]?.[state.lang] || app.category;
         const desc = app.desc?.[state.lang] || app.desc?.en || app.desc?.ar || "";
-        const highlights = (app.highlights?.[state.lang] || []).slice(0, 2);
+        const highlights = (app.highlights?.[state.lang] || []).slice(0, 3);
+        const featBadge = app.featuredBadge?.[state.lang] || "";
         const tags = (app.tags || []).slice(0, 3);
 
         return `
@@ -1698,7 +1859,7 @@
               <div class="card-media">
                 <img src="${escapeHtml(app.image || "assets/kernelsu.jpg")}" alt="${escapeHtml(app.name)}" loading="lazy" />
                 <div class="media-scrim"></div>
-                <span class="media-badge">${escapeHtml(catLabel)}</span>
+                <div class="media-badges"><span class="media-badge">${escapeHtml(catLabel)}</span>${featBadge ? `<span class="media-badge featured-badge">${escapeHtml(featBadge)}</span>` : ""}</div>
                 <button type="button" class="save-btn ${isSaved ? "saved" : ""}" data-save-id="${escapeHtml(app.id)}" aria-label="${escapeHtml(isSaved ? t("savedLabel") : t("saveLabel"))}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
                     <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
@@ -1734,8 +1895,8 @@
                 <span>${escapeHtml(t("tgCardBtn"))}</span>
               </a>
               <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                ${githubIcon(14)}
-                <span>${escapeHtml(t("openGithub"))}</span>
+                ${sourceIcon(app, 14)}
+                <span>${escapeHtml(sourceLabel(app))}</span>
               </a>
               <button type="button" class="btn btn-secondary btn-sm btn-details-full" data-detail-id="${escapeHtml(app.id)}">
                 ${escapeHtml(t("details"))}
@@ -1830,12 +1991,12 @@
               <span>${escapeHtml(t("tgCardBtn"))}</span>
             </a>
             <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
-              ${githubIcon(14)}
-              <span>${escapeHtml(t("openGithub"))}</span>
+              ${sourceIcon(app, 14)}
+              <span>${escapeHtml(sourceLabel(app))}</span>
             </a>
             ${app.releasesUrl ? `
               <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <span>${escapeHtml(t("releases"))}</span>
+                <span>${escapeHtml(releasesLabel(app))}</span>
               </a>
             ` : ""}
             <button type="button" id="copyRepoBtn" class="btn btn-secondary">${escapeHtml(t("copyUrl"))}</button>
