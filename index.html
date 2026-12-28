@@ -613,12 +613,14 @@
     .card-footer {
       padding: 14px 20px 18px;
       border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .card-footer .btn-primary { flex: 1; }
+    .card-footer .btn-details-full {
+      grid-column: 1 / -1;
+    }
 
     /* Empty state */
     .empty-state {
@@ -1347,7 +1349,7 @@
         contactTitle: "التواصل ودعم المشروع",
         contactSubtitle: "اقترح مشروعاً مفتوح المصدر جديداً أو تواصل معنا لتحديث أي رابط أو ملاحظة توافق.",
         footerNote: "دليل تعليمي لمشاريع أندرويد مفتوحة المصدر على GitHub.",
-        openGithub: "فتح GitHub",
+        openGithub: "فتح في GitHub",
         releases: "الإصدارات",
         details: "التفاصيل",
         highlights: "أبرز النقاط",
@@ -1364,7 +1366,7 @@
         tgBannerTitle: "تحميل مباشر وأسرع عبر تليجرام (@MODHUP_XOX)",
         tgBannerText: "لو صفحة GitHub صعبة عليك، انضم لمجموعتنا لتحميل ملفات التطبيقات والموديولات مباشرة.",
         tgBtn: "فتح تليجرام",
-        tgCardBtn: "تحميل مباشر (تليجرام)"
+        tgCardBtn: "تحميل من تليجرام"
       },
       en: {
         brandName: "ModHub",
@@ -1405,7 +1407,7 @@
         contactTitle: "Contact & Support",
         contactSubtitle: "Suggest an open-source project or send feedback about links and compatibility notes.",
         footerNote: "Educational directory for open-source Android projects on GitHub.",
-        openGithub: "GitHub",
+        openGithub: "Open on GitHub",
         releases: "Releases",
         details: "Details",
         highlights: "Key Points",
@@ -1422,7 +1424,7 @@
         tgBannerTitle: "Faster direct downloads on Telegram (@MODHUP_XOX)",
         tgBannerText: "Prefer skipping GitHub pages? Join our Telegram group for direct APK & ZIP uploads.",
         tgBtn: "Open Telegram",
-        tgCardBtn: "Direct Download (Telegram)"
+        tgCardBtn: "Download on Telegram"
       }
     };
 
@@ -1550,7 +1552,7 @@
         <div class="info-card">
           <h3>مستودع الموقع على GitHub</h3>
           <p>يمكنك مراجعة الكود أو اقتراح تحديث لأي مشروع أو رابط توافق مباشرة عبر مستودع GitHub.</p>
-          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${githubIcon(14)} <span>فتح GitHub</span></a>
+          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${githubIcon(14)} <span>فتح في GitHub</span></a>
         </div>
       ` : `
         <div class="info-card">
@@ -1561,7 +1563,7 @@
         <div class="info-card">
           <h3>GitHub Repository</h3>
           <p>Browse the source code or open an issue to suggest updates, compatibility notes, or new projects.</p>
-          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${githubIcon(14)} <span>Open GitHub</span></a>
+          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${githubIcon(14)} <span>Open on GitHub</span></a>
         </div>
       `;
     }
@@ -1727,15 +1729,15 @@
             </div>
 
             <div class="card-footer">
-              <a href="${escapeHtml(app.telegramUrl || "https://t.me/MODHUP_XOX")}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm" style="flex:1;">
+              <a href="${escapeHtml(app.telegramUrl || "https://t.me/MODHUP_XOX")}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">
                 ${telegramIcon(14)}
                 <span>${escapeHtml(t("tgCardBtn"))}</span>
               </a>
-              <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 ${githubIcon(14)}
                 <span>${escapeHtml(t("openGithub"))}</span>
               </a>
-              <button type="button" class="btn btn-secondary btn-sm" data-detail-id="${escapeHtml(app.id)}">
+              <button type="button" class="btn btn-secondary btn-sm btn-details-full" data-detail-id="${escapeHtml(app.id)}">
                 ${escapeHtml(t("details"))}
               </button>
             </div>
