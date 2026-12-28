@@ -7,7 +7,11 @@
     "image": "assets/kernelsu.jpg",
     "repoUrl": "https://github.com/tiann/KernelSU",
     "releasesUrl": "https://github.com/tiann/KernelSU/releases",
-    "tags": ["GKI 2.0", "Kernel 5.10+", "Open Source"],
+    "tags": [
+      "GKI 2.0",
+      "Kernel 5.10+",
+      "Open Source"
+    ],
     "compatibility": {
       "ar": "أجهزة Android GKI 2.0 (كيرنل 5.10 فأحدث)، أو بناء يدوي للكيرنلات الأقدم (4.14+).",
       "en": "Android GKI 2.0 devices (kernel 5.10+), or manual kernel builds for older kernels (4.14+)."
@@ -37,7 +41,8 @@
         "label": "awesome-kernelsu (Ecosystem Overview)",
         "url": "https://github.com/fynks/awesome-kernelsu"
       }
-    ]
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
   },
   {
     "id": "dirtyfrag",
@@ -47,7 +52,11 @@
     "image": "assets/dirtyfrag.jpg",
     "repoUrl": "https://github.com/mitschud/DirtyFrag",
     "releasesUrl": "https://github.com/mitschud/DirtyFrag/releases",
-    "tags": ["CVE-2026-43284", "Security Research", "Linux Kernel"],
+    "tags": [
+      "CVE-2026-43284",
+      "Security Research",
+      "Linux Kernel"
+    ],
     "compatibility": {
       "ar": "مشروع بحثي/أمني يخص نواة Linux/Android المتأثرة بثغرة CVE-2026-43284. للاطلاع البحثي والدفاعي فقط على الأنظمة التي تملكها.",
       "en": "Security research project documenting CVE-2026-43284 behavior on unpatched kernels. Intended for educational review and defensive awareness on owned devices."
@@ -77,7 +86,8 @@
         "label": "haydenjames/dirty-frag-check (Read-only Checker)",
         "url": "https://github.com/haydenjames/dirty-frag-check"
       }
-    ]
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
   },
   {
     "id": "hyperunlocked",
@@ -87,7 +97,11 @@
     "image": "assets/hyperunlocked.jpg",
     "repoUrl": "https://github.com/ukriu/HyperUnlocked",
     "releasesUrl": "https://github.com/KernelSU-Modules-Repo/HyperUnlocked/releases",
-    "tags": ["HyperOS", "Xiaomi", "System Module"],
+    "tags": [
+      "HyperOS",
+      "Xiaomi",
+      "System Module"
+    ],
     "compatibility": {
       "ar": "أجهزة Xiaomi وRedmi وPOCO العاملة بنظام HyperOS (متوافق مع Magisk وKernelSU وAPatch).",
       "en": "Xiaomi, Redmi, and POCO devices running HyperOS (compatible with Magisk, KernelSU, and APatch)."
@@ -117,7 +131,8 @@
         "label": "Official README & Notes",
         "url": "https://github.com/ukriu/HyperUnlocked/blob/main/README.md"
       }
-    ]
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
   },
   {
     "id": "photoncamera",
@@ -127,7 +142,11 @@
     "image": "assets/photoncamera.jpg",
     "repoUrl": "https://github.com/bjzhou/PhotonCamera",
     "releasesUrl": "https://github.com/bjzhou/PhotonCamera/releases",
-    "tags": ["Open Source", "Photography", "RAW"],
+    "tags": [
+      "Open Source",
+      "Photography",
+      "RAW"
+    ],
     "compatibility": {
       "ar": "هواتف أندرويد التي تدعم واجهة Camera2 API والتصوير بصيغة RAW (النتائج تختلف حسب مستشعر الكاميرا).",
       "en": "Android devices supporting Camera2 API and RAW capture (results vary by camera sensor)."
@@ -157,6 +176,7 @@
         "label": "English Documentation (README_EN.md)",
         "url": "https://github.com/bjzhou/PhotonCamera/blob/main/README_EN.md"
       }
-    ]
+    ],
+    "telegramUrl": "https://t.me/MODHUP_XOX"
   }
 ]

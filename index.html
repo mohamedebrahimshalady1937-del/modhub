@@ -9,7 +9,8 @@
   <meta property="og:title" content="ModHub | Open-Source Android Directory" />
   <meta property="og:description" content="Curated bilingual guide to open-source Android projects, technical overviews, compatibility notes, and direct GitHub links." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/kernelsu.jpg" />
+  <meta property="og:image" content="assets/avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/avatar.jpg" />
   <meta name="theme-color" content="#0c1016" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,14 +124,76 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
       display: grid;
       place-items: center;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-telegram {
+      background: #229ed9;
+      color: #ffffff;
+      border-color: #229ed9;
+    }
+
+    .btn-telegram:hover {
+      background: #1b8ec6;
+      border-color: #1b8ec6;
+      transform: translateY(-1px);
+    }
+
+    .tg-banner {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(34, 158, 217, 0.35);
+      background: linear-gradient(135deg, rgba(34, 158, 217, 0.12) 0%, rgba(20, 184, 166, 0.06) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tg-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tg-banner-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #229ed9;
+      flex-shrink: 0;
+    }
+
+    .tg-banner h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .tg-banner p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--fg-muted);
     }
 
     .brand-title {
@@ -866,11 +929,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#apps" class="brand" data-nav="apps">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2 4 6v6c0 5.5 3.4 9.7 8 10.9 4.6-1.2 8-5.4 8-10.9V6l-8-4Z" />
-            <path d="m9.5 12 2 2 4-4" />
-          </svg>
+        <span class="brand-mark">
+          <img src="assets/avatar.jpg" alt="ModHub" />
         </span>
         <span>
           <span class="brand-title" data-i18n="brandName">مود هاب</span>
@@ -887,6 +947,10 @@
       </nav>
 
       <div class="header-actions">
+        <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm" aria-label="Telegram group">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span data-i18n="tgHeader">تليجرام</span>
+        </a>
         <button id="langToggle" type="button" class="btn btn-secondary btn-sm" aria-label="Switch language">EN</button>
         <button id="themeToggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle light/dark theme">
           <svg id="sunIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -908,6 +972,10 @@
           <h1 data-i18n="heroTitle">دليل تقني لمشاريع أندرويد مفتوحة المصدر على GitHub</h1>
           <p data-i18n="heroSubtitle">مرجع عربي وإنجليزي يجمع مشاريع إدارة النظام، موديولات التخصيص، تطبيقات التصوير الحاسوبي، والأبحاث الأمنية مع شروحات موضوعية وروابط رسمية مباشرة.</p>
           <div class="hero-cta">
+            <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span data-i18n="tgJoin">انضم لمجموعة تليجرام</span>
+            </a>
             <a href="#directory" class="btn btn-primary" data-i18n="exploreCta">تصفح المشاريع</a>
             <button type="button" class="btn btn-secondary" data-nav="guides" data-i18n="readGuidesCta">اقرأ الأدلة التقنية</button>
           </div>
@@ -957,6 +1025,21 @@
               <option value="category" data-i18n="sortCategory">التصنيف</option>
             </select>
           </div>
+        </div>
+
+        <!-- Telegram Direct Download Banner -->
+        <div class="tg-banner">
+          <div class="tg-banner-info">
+            <img src="assets/avatar.jpg" alt="@MODHUP_XOX" class="tg-banner-avatar" />
+            <div>
+              <h3 data-i18n="tgBannerTitle">تحميل مباشر وأسرع عبر تليجرام (@MODHUP_XOX)</h3>
+              <p data-i18n="tgBannerText">لو صفحة GitHub صعبة عليك، انضم لمجموعتنا لتحميل ملفات التطبيقات والموديولات مباشرة.</p>
+            </div>
+          </div>
+          <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            <span data-i18n="tgBtn">فتح تليجرام</span>
+          </a>
         </div>
 
         <div id="appsGrid" class="apps-grid"></div>
@@ -1036,6 +1119,7 @@
         <span data-i18n="footerNote">دليل تعليمي لمشاريع أندرويد مفتوحة المصدر على GitHub.</span>
       </div>
       <div class="footer-links">
+        <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-weight:600;color:#229ed9;">Telegram (@MODHUP_XOX)</a>
         <button type="button" data-nav="apps" data-i18n="navApps">المشاريع</button>
         <button type="button" data-nav="guides" data-i18n="navGuides">الأدلة التقنية</button>
         <button type="button" data-nav="about" data-i18n="navAbout">من نحن</button>
@@ -1274,7 +1358,13 @@
         savedAdded: "تمت الإضافة إلى المحفوظة",
         savedRemoved: "تمت الإزالة من المحفوظة",
         saveLabel: "حفظ",
-        savedLabel: "محفوظ"
+        savedLabel: "محفوظ",
+        tgHeader: "تليجرام",
+        tgJoin: "انضم لمجموعة تليجرام",
+        tgBannerTitle: "تحميل مباشر وأسرع عبر تليجرام (@MODHUP_XOX)",
+        tgBannerText: "لو صفحة GitHub صعبة عليك، انضم لمجموعتنا لتحميل ملفات التطبيقات والموديولات مباشرة.",
+        tgBtn: "فتح تليجرام",
+        tgCardBtn: "تحميل مباشر (تليجرام)"
       },
       en: {
         brandName: "ModHub",
@@ -1326,7 +1416,13 @@
         savedAdded: "Added to saved items",
         savedRemoved: "Removed from saved items",
         saveLabel: "Save",
-        savedLabel: "Saved"
+        savedLabel: "Saved",
+        tgHeader: "Telegram",
+        tgJoin: "Join Telegram Group",
+        tgBannerTitle: "Faster direct downloads on Telegram (@MODHUP_XOX)",
+        tgBannerText: "Prefer skipping GitHub pages? Join our Telegram group for direct APK & ZIP uploads.",
+        tgBtn: "Open Telegram",
+        tgCardBtn: "Direct Download (Telegram)"
       }
     };
 
@@ -1447,27 +1543,31 @@
       // Contact & Support
       document.getElementById("contactContent").innerHTML = isAr ? `
         <div class="info-card">
-          <h3>اقترح مشروعاً أو تواصل معنا</h3>
-          <p>لتحديث رابط مستودع أو اقتراح إضافة مشروع أندرويد مفتوح المصدر، يمكنك التواصل عبر البريد الإلكتروني أو فتح Issue في مستودع الموقع على GitHub.</p>
-          <a href="mailto:contact@example.com" class="btn btn-primary btn-sm">contact@example.com</a>
+          <h3>مجموعة التليجرام (@MODHUP_XOX)</h3>
+          <p>انضم لمجموعتنا الرسمية على تليجرام للحصول على روابط التحميل المباشر لملفات التطبيقات والموديولات واقتراح مشاريع جديدة.</p>
+          <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">${telegramIcon(14)} <span>انضم على تليجرام</span></a>
         </div>
         <div class="info-card">
-          <h3>دعم استمرار الموقع</h3>
-          <p>إذا ساعدك الدليل أو الشروحات، يمكنك دعم تطوير الموقع وتكاليف الدومين والاستضافة من خلال الروابط أدناه (استبدل هذا الرابط بحسابك قبل النشر).</p>
-          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ko-fi / Buy Me a Coffee</a>
+          <h3>مستودع الموقع على GitHub</h3>
+          <p>يمكنك مراجعة الكود أو اقتراح تحديث لأي مشروع أو رابط توافق مباشرة عبر مستودع GitHub.</p>
+          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${githubIcon(14)} <span>فتح GitHub</span></a>
         </div>
       ` : `
         <div class="info-card">
-          <h3>Suggest a project or get in touch</h3>
-          <p>To report a broken link, share compatibility notes, or suggest an open-source Android project, reach out via email or open an issue on the site repository.</p>
-          <a href="mailto:contact@example.com" class="btn btn-primary btn-sm">contact@example.com</a>
+          <h3>Telegram Group (@MODHUP_XOX)</h3>
+          <p>Join our Telegram group for direct APK & ZIP uploads, quick questions, and suggesting new open-source Android projects.</p>
+          <a href="https://t.me/MODHUP_XOX" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">${telegramIcon(14)} <span>Join on Telegram</span></a>
         </div>
         <div class="info-card">
-          <h3>Support the directory</h3>
-          <p>If you find these guides helpful, you can support ongoing maintenance and hosting costs below (replace with your own link before publishing).</p>
-          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ko-fi / Buy Me a Coffee</a>
+          <h3>GitHub Repository</h3>
+          <p>Browse the source code or open an issue to suggest updates, compatibility notes, or new projects.</p>
+          <a href="https://github.com/mohamedebrahimshalady1937-del/modhub" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${githubIcon(14)} <span>Open GitHub</span></a>
         </div>
       `;
+    }
+
+    function telegramIcon(size = 14) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>`;
     }
 
     function githubIcon(size = 14) {
@@ -1627,15 +1727,14 @@
             </div>
 
             <div class="card-footer">
-              <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <a href="${escapeHtml(app.telegramUrl || "https://t.me/MODHUP_XOX")}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm" style="flex:1;">
+                ${telegramIcon(14)}
+                <span>${escapeHtml(t("tgCardBtn"))}</span>
+              </a>
+              <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                 ${githubIcon(14)}
                 <span>${escapeHtml(t("openGithub"))}</span>
               </a>
-              ${app.releasesUrl ? `
-                <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                  <span>${escapeHtml(t("releases"))}</span>
-                </a>
-              ` : ""}
               <button type="button" class="btn btn-secondary btn-sm" data-detail-id="${escapeHtml(app.id)}">
                 ${escapeHtml(t("details"))}
               </button>
@@ -1724,12 +1823,16 @@
           ` : ""}
 
           <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--border-soft);">
+            <a href="${escapeHtml(app.telegramUrl || "https://t.me/MODHUP_XOX")}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" style="flex:1;min-width:160px;">
+              ${telegramIcon(14)}
+              <span>${escapeHtml(t("tgCardBtn"))}</span>
+            </a>
             <a href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
               ${githubIcon(14)}
               <span>${escapeHtml(t("openGithub"))}</span>
             </a>
             ${app.releasesUrl ? `
-              <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+              <a href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 <span>${escapeHtml(t("releases"))}</span>
               </a>
             ` : ""}
